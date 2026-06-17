@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monday.com Brazil — Enterprise Territory 2026</title>
+<style>
+:root{
+  --purple:#6161FF; --purple-d:#5151E5; --purple-l:#E6E6FF;
+  --green:#00C875; --green-l:#D6F5E8;
+  --orange:#FDAB3D; --orange-l:#FFF0DA;
+  --red:#E2445C; --red-l:#FBE0E4;
+  --teal:#00D2D2; --pink:#A25DDC;
+  --ink:#323338; --ink-2:#676879; --ink-3:#9699A6;
+  --line:#E6E9EF; --bg:#F6F7FB; --card:#FFFFFF;
+  --strategic:#A25DDC; --t1:#6161FF; --t2:#00D2D2; --t3:#9699A6;
+  --shadow:0 4px 14px rgba(50,51,56,.08); --shadow-h:0 8px 28px rgba(97,97,255,.18);
+  --r:12px;
+  --sans:'Figtree',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+.mono{font-family:'DM Mono',monospace;font-feature-settings:"tnum"}
+h1,h2,h3,h4{line-height:1.15;letter-spacing:-.02em}
+a{color:inherit}
+/* ---- top bar ---- */
+.topbar{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:18px;padding:0 24px;height:62px;box-shadow:0 1px 0 rgba(50,51,56,.03)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:16px;white-space:nowrap}
+.logo-dots{display:grid;grid-template-columns:repeat(3,7px);gap:3px}
+.logo-dots i{width:7px;height:7px;border-radius:2px;display:block}
+.logo-dots i:nth-child(1){background:var(--red)}.logo-dots i:nth-child(2){background:var(--orange)}
+.logo-dots i:nth-child(3){background:var(--green)}.logo-dots i:nth-child(4){background:var(--purple)}
+.logo-dots i:nth-child(5){background:var(--teal)}.logo-dots i:nth-child(6){background:var(--pink)}
+.brand small{font-weight:600;color:var(--ink-3);font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.topbar .spacer{flex:1}
+.kpi-strip{display:flex;gap:22px}
+.kpi-strip .k{text-align:right}
+.kpi-strip .k b{display:block;font-size:17px;font-weight:800}
+.kpi-strip .k span{font-size:10.5px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em}
+/* ---- tabs ---- */
+.tabs{position:sticky;top:62px;z-index:49;background:var(--bg);display:flex;gap:4px;padding:12px 24px 0;
+  overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:9px 15px;border-radius:9px 9px 0 0;font-weight:600;font-size:13.5px;color:var(--ink-2);
+  cursor:pointer;white-space:nowrap;border:1px solid transparent;border-bottom:none;transition:.15s}
+.tab:hover{color:var(--purple);background:#EFEFFF}
+.tab.active{background:var(--card);color:var(--purple);border-color:var(--line);box-shadow:0 -2px 6px rgba(50,51,56,.03)}
+/* ---- layout ---- */
+.wrap{max-width:1280px;margin:0 auto;padding:26px 24px 80px}
+.view{display:none;animation:fade .35s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--purple);margin-bottom:7px}
+.view > h2{font-size:27px;font-weight:800;margin-bottom:6px}
+.lede{color:var(--ink-2);font-size:15px;max-width:74ch;margin-bottom:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}}
+/* metric tiles */
+.tile{padding:18px 20px}
+.tile .lbl{font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.tile .val{font-size:30px;font-weight:800;margin-top:4px;letter-spacing:-.03em}
+.tile .sub{font-size:12.5px;color:var(--ink-2);margin-top:3px}
+.tile.accent{background:linear-gradient(135deg,var(--purple),var(--purple-d));color:#fff;border:none}
+.tile.accent .lbl,.tile.accent .sub{color:rgba(255,255,255,.85)}
+/* pills */
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.02em}
+.pill.strategic{background:#F1E4FB;color:var(--strategic)}
+.pill.t1{background:var(--purple-l);color:var(--purple-d)}
+.pill.t2{background:#D4F7F7;color:#0AA}
+.pill.t3{background:#ECEEF3;color:var(--ink-2)}
+.pill.grow{background:var(--green-l);color:#067A4A}
+.pill.stabilize{background:var(--orange-l);color:#C77700}
+.pill.defend{background:var(--red-l);color:var(--red)}
+.pill.up{background:var(--green-l);color:#067A4A}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dot.low{background:var(--green)}.dot.medium{background:var(--orange)}.dot.high{background:var(--red)}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3);
+  font-weight:700;padding:11px 12px;border-bottom:2px solid var(--line);position:sticky;top:0;background:var(--card)}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:hover td{background:#FAFAFF}
+th.num,td.num{text-align:right}
+.accent-l{color:var(--purple-d);font-weight:700}
+/* heatmap */
+.heat{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+.hcell{border-radius:var(--r);padding:14px 15px;color:#fff;cursor:pointer;transition:.18s;position:relative;overflow:hidden;min-height:104px;display:flex;flex-direction:column;justify-content:space-between}
+.hcell:hover{transform:translateY(-3px);box-shadow:var(--shadow-h)}
+.hcell .hn{font-weight:800;font-size:14.5px;letter-spacing:-.01em}
+.hcell .ha{font-size:19px;font-weight:800;margin-top:2px}
+.hcell .hm{font-size:11px;opacity:.9;display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.hcell .hbadge{position:absolute;top:10px;right:10px;font-size:9.5px;font-weight:800;background:rgba(255,255,255,.25);padding:2px 7px;border-radius:10px;letter-spacing:.03em}
+/* account detail */
+.acct-head{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.acct-head h3{font-size:21px;font-weight:800}
+.acct-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.acct-meta span.m{font-size:12px;color:var(--ink-2)}
+.section-h{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin:18px 0 9px;display:flex;align-items:center;gap:7px}
+.section-h::before{content:"";width:3px;height:13px;background:var(--purple);border-radius:2px}
+.lever{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.lever:last-child{border:none}
+.lever .n{flex:0 0 22px;height:22px;border-radius:6px;background:var(--purple-l);color:var(--purple-d);font-weight:800;font-size:11px;display:grid;place-items:center;margin-top:1px}
+.sys-chip{display:inline-block;padding:3px 10px;border-radius:7px;background:var(--bg);border:1px solid var(--line);font-size:12px;margin:0 5px 5px 0;font-weight:500}
+.meddicc{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(max-width:700px){.meddicc{grid-template-columns:1fr}}
+.med{padding:11px 13px;background:var(--bg);border-radius:9px;border-left:3px solid var(--purple)}
+.med b{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--purple-d);display:block;margin-bottom:2px}
+.med span{font-size:12.5px;color:var(--ink)}
+.plan-row{display:grid;grid-template-columns:60px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.plan-row:last-child{border:none}
+.plan-row .d{font-weight:800;color:var(--purple-d);font-size:12px}
+.callout{padding:13px 16px;border-radius:10px;font-size:13.5px;margin:14px 0}
+.callout.warn{background:var(--red-l);border-left:4px solid var(--red)}
+.callout.info{background:var(--purple-l);border-left:4px solid var(--purple)}
+.callout.ok{background:var(--green-l);border-left:4px solid var(--green)}
+.acct-nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.acct-nav button{padding:7px 12px;border:1px solid var(--line);background:var(--card);border-radius:8px;font-family:var(--sans);font-size:12.5px;font-weight:600;color:var(--ink-2);cursor:pointer;transition:.15s}
+.acct-nav button:hover{border-color:var(--purple);color:var(--purple)}
+.acct-nav button.active{background:var(--purple);color:#fff;border-color:var(--purple)}
+.bar{height:7px;background:var(--bg);border-radius:5px;overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;border-radius:5px}
+.timeline{position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:7px;top:4px;bottom:4px;width:2px;background:var(--line)}
+.tl-item{position:relative;padding:0 0 16px}
+.tl-item::before{content:"";position:absolute;left:-23px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--card);border:3px solid var(--purple)}
+.tl-item.risk::before{border-color:var(--red)}
+.tl-item .tl-d{font-weight:800;font-size:13px;color:var(--purple-d)}
+.tl-item.risk .tl-d{color:var(--red)}
+.tl-item .tl-t{font-size:13.5px;margin-top:1px}
+.note{font-size:12px;color:var(--ink-3);font-style:italic}
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.swot{grid-template-columns:1fr}}
+.swot .q{padding:16px 18px;border-radius:var(--r)}
+.swot .q h4{font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:9px}
+.swot .s{background:var(--green-l)}.swot .s h4{color:#067A4A}
+.swot .w{background:var(--red-l)}.swot .w h4{color:var(--red)}
+.swot .o{background:var(--purple-l)}.swot .o h4{color:var(--purple-d)}
+.swot .t{background:var(--orange-l)}.swot .t h4{color:#C77700}
+.swot ul{list-style:none;font-size:13px}
+.swot li{padding:4px 0 4px 16px;position:relative}
+.swot li::before{content:"›";position:absolute;left:0;font-weight:800;opacity:.6}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);margin:8px 0 18px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.foot{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink-3)}
+.verify-dot{width:7px;height:7px;border-radius:50%;background:var(--orange);display:inline-block;margin-left:4px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><span class="logo-dots"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    monday<span style="color:var(--purple)">.</span>com <small>Brazil · Enterprise Territory OS 2026</small></div>
+  <div class="spacer"></div>
+  <div class="kpi-strip">
+    <div class="k"><b id="kpi-arr"></b><span>Base ARR</span></div>
+    <div class="k"><b id="kpi-pipe"></b><span>Expansion Pipeline</span></div>
+    <div class="k"><b id="kpi-new"></b><span>New-Logo Pipeline</span></div>
+    <div class="k"><b id="kpi-acc">16 + 10</b><span>Accounts</span></div>
+  </div>
+</div>
+<div class="tabs" id="tabs"></div>
+<div class="wrap" id="wrap"></div>
+<script>
+// ============================================================================
+// MONDAY.COM BRAZIL — ENTERPRISE TERRITORY 2026
+// Data model. Sources: BigBrain account narratives (Território 2026 doc) +
+// Brazil Tierization 2.0 sheet. Figures the AE flagged "verify in BigBrain"
+// are marked verify:true so they render with a caution dot.
+// ============================================================================
+
+const TERRITORY = {
+  meta: {
+    ae: "Enterprise Territory AE — Monday.com Brazil",
+    verticals: ["Utilities", "Energy", "Oil & Gas", "Construction", "Infrastructure"],
+    baseARR: 1014846,
+    baseAccounts: 16,
+    newLogos: 10,
+    seats: 2195,
+    wapp: 1074
+  },
+
+  // ---- EXISTING / BASE ACCOUNTS -------------------------------------------
+  base: [
+    {
+      name: "Inpasa", tierOld: "Tier 2", tier: 2, arr: 281790, seats: 465, wapp: 320,
+      churn: 1.5, churnBand: "low", slugs: 6, uf: "MS", partner: "Solonetwork",
+      industry: "Energy (Biofuels/Ethanol)", renewal: "2027-01-13", renewalLabel: "Jan 2027",
+      motion: "expand", priority: 1,
+      thesis: "Largest account in the territory and just renewed — low churn (5), deeply embedded (129 workspaces, 5.5K dashboards, 194 custom-role members). 2026 growth is entirely AI + new-product, not renewal pressure.",
+      levers: [
+        "In-term seat true-up: 475/465 allocated, 92% util, WAPP +11.3% — already over contract, close +10 now",
+        "AI greenfield: 0/20K credits, legacy AI pricing, automation maturity (78K actions) makes them a credible adopter — marquee net-new motion",
+        "CRM + Forms re-land: both trialed & lapsed (CRM reached 4 seats) — compound into a bigger Jan-2027 renewal",
+        "Convert non-billed: 423 viewers (38 active) + 215 guests (32 active)"
+      ],
+      whitespace: "Single biggest AI monetization target in the book. No CRM/Dev footprint yet.",
+      systems: ["TOTVS/SAP (assumed ERP)", "Native automations heavy"],
+      expArr: 90000, winProb: 0.7
+    },
+    {
+      name: "Sabesp", tierOld: "Tier 2", tier: 2, arr: 164079, seats: 245, wapp: 34,
+      churn: 58.9, churnBand: "high", slugs: 1, uf: "SP", partner: "Alest",
+      industry: "Utilities (Water/Sanitation)", renewal: "2026-05-28", renewalLabel: "Feb–May 2026",
+      motion: "rescue", priority: 1,
+      thesis: "High-value, high-RISK. Churn 83, MAPP -46%, WAPP -25%, comms -76%, boards/dashboards 0% growth. Recently privatized (2024 IPO) — huge transformation agenda, but the deployment is dying. Rescue-then-grow.",
+      levers: [
+        "SECURE RENEWAL FIRST (Feb–May 2026) — retention is the precondition for everything",
+        "Adoption is the lever, not seats: -13 over-allocated (258/245). Reverse MAPP/WAPP decline",
+        "Activate dormant footprint: 141 of 154 workspaces inactive, automations/integrations ~0% of quota — value already paid for",
+        "Re-engage Dev (expired trial) with better onboarding"
+      ],
+      whitespace: "Post-privatization capex & PMO wave across a 15k-employee utility. If saved, this is a Strategic-tier expansion.",
+      systems: ["SAP", "Likely ServiceNow", "Microsoft"],
+      expArr: 0, winProb: 0.45, renewalRisk: true
+    },
+    {
+      name: "Auren Energia", tierOld: "Tier 2", tier: 2, arr: 95373, seats: 215, wapp: 85,
+      churn: 7.9, churnBand: "low", slugs: 4, uf: "SP", partner: "Alest",
+      industry: "Energy (Power Generation)", renewal: "2026-05-15", renewalLabel: "May 2026",
+      motion: "expand", priority: 2,
+      thesis: "Seat overage + AI credit blowout = two self-closing commercial conversations. Engagement softening (MAPP -9%, comms -30%) is the renewal watch-item. Structural depth exists but needs active usage.",
+      levers: [
+        "Seat true-up — over-allocated, data speaks for itself",
+        "AI add-on — credits blown past quota; immediate monetization",
+        "Forms re-land — 271 seats engaged in trial = unconverted win on the table",
+        "Workflow/automation health review before May renewal to protect base"
+      ],
+      whitespace: "One of the largest Brazilian gencos (Votorantim/CPP backed). Multi-BU energy operations.",
+      systems: ["SAP", "Microsoft"],
+      expArr: 30000, winProb: 0.6, renewalRisk: true
+    },
+    {
+      name: "ArcelorMittal", tierOld: "Tier 1", tier: 1, arr: 84711, seats: 160, wapp: 49,
+      churn: 13.4, churnBand: "low", slugs: 8, uf: "MG", partner: null,
+      industry: "Metals & Mining / Steel", renewal: "2026-02-20", renewalLabel: "Feb 2026",
+      motion: "expand-stabilize", priority: 1,
+      thesis: "Two entities pulling opposite ways: a healthy maxed-out MAIN account (120/120 seats, MAPP +18%, churn 13) = clean expansion; and an at-RISK shared account (churn 93, WAPP -67%, 49/40 over-cap) = rescue. Expand the main, stabilize the shared.",
+      levers: [
+        "Main: seat-locked 120/120 + expired CRM/Forms trials = upsell + cross-sell into Feb 2026 renewal",
+        "Shared: diagnose zombie seats (49/40 over-cap, usage cratering) before any growth",
+        "One coordinated renewal play across both entities (same owner, same window, Alest partner)",
+        "Use main's 1.0K boards / 2.4K dashboards depth as the value-case evidence"
+      ],
+      whitespace: "Global steel major; multi-site MG operations. Standardization story across entities + Gonvarri sister relationship.",
+      systems: ["SAP", "Microsoft", "Likely Jira (eng)"],
+      expArr: 25000, winProb: 0.55, renewalRisk: true
+    },
+    {
+      name: "Direcional Engenharia", tierOld: "Tier 1", tier: 1, arr: 52961, seats: 110, wapp: 104,
+      churn: 4.4, churnBand: "low", slugs: 11, uf: "MG", partner: "Alest",
+      industry: "Construction (Homebuilding)", renewal: null, renewalLabel: "Verify",
+      motion: "expand", priority: 2,
+      thesis: "Exceptional engagement — WAPP 104 on 110 seats (~95% weekly active), 11 slugs, churn 4.4. This is what 'good' looks like. Near-saturated and sticky: the play is breadth (new BUs/products) and a tier/seat uplift, not defense.",
+      levers: [
+        "Seat saturation (WAPP ≈ seats) → contract uplift / Enterprise conversation",
+        "11 slugs = land-and-expand proof; replicate winning workspace into new departments",
+        "Listed homebuilder (MRV peer) — PMO across project sites is core to the business",
+        "AI + automation attach to deepen stickiness"
+      ],
+      whitespace: "Publicly listed (DIRR3). Construction project/portfolio management across many sites = large seat whitespace.",
+      systems: ["SAP/TOTVS", "Microsoft"],
+      expArr: 25000, winProb: 0.6, verify: true
+    },
+    {
+      name: "Combio Energia", tierOld: "Tier 2", tier: 2, arr: 50589, seats: 250, wapp: 141,
+      churn: 0.1, churnBand: "low", slugs: 24, uf: "SP", partner: "Workise",
+      industry: "Energy (Distributed/Biomass)", renewal: "2027-09-15", renewalLabel: "Sep 2027",
+      motion: "expand", priority: 2,
+      thesis: "630 employees, only 200 licensed on Pro, 24 slugs, near-zero churn (0.1) — platform already flags Go-Enterprise. AI at 105% of quota is a live pain you can open on TODAY. Long renewal runway = land-and-expand now.",
+      levers: [
+        "GO ENTERPRISE — usage already crosses thresholds; permissions/custom roles/governance at 630-person scale",
+        "AI overage (105%) — strongest cold-open in the book: 'you're already over your AI limit'",
+        "Forms + Dev expired trials — internal champions already ran POCs; re-engage with concrete use case",
+        "Excel export pattern = reporting gap or off-platform finance/ops team — discovery lever"
+      ],
+      whitespace: "Go-Enterprise + open Consulting & Partner opps already flagged. 24 slugs = wide internal spread.",
+      systems: ["SAP", "Microsoft (Excel-heavy)"],
+      expArr: 40000, winProb: 0.65
+    },
+    {
+      name: "Equatorial Energia", tierOld: "Strategic", tier: "S", arr: 48947, seats: 120, wapp: 23,
+      churn: 37.7, churnBand: "medium", slugs: 4, uf: "MA", partner: "Agile (desired)",
+      industry: "Utilities (Energy Distribution)", renewal: "2026-05-27", renewalLabel: "May 2026",
+      motion: "rescue-expand", priority: 1,
+      thesis: "STRATEGIC designation. Centralized PMO serving HQ + 7 regionais (hub-and-spoke) — expansion is via standardization the PMO cascades, not cell-by-cell. The activation gap (49/140 seats allocated) is the theme, not contracting. Heavily customized Power Automate environment is the churn risk AND the migration prize.",
+      levers: [
+        "Activate PMO central → cascade to 7 regionais. Each un-activated regional = paid ARR with no return",
+        "Migrate Power Automate → native monday (Automations + Integrations): fixes instability + grows consumption/stickiness. Aim 20h/mo managed services here",
+        "40K AI credits bought, 0 consumed — turn the live pilot into real agent adoption (legacy AI pricing)",
+        "Sequence: stabilize → migrate automations → reactivate WAPP/regionais → THEN scale AI & seats. Don't lead with new ARR while sentiment is negative"
+      ],
+      whitespace: "One of Brazil's largest listed utilities (EQTL3), multi-distributor (MA/PA/PI/AL/GO/RS+). Hub-and-spoke = template-replication ARR engine. Top strategic prize.",
+      systems: ["Power Automate (migrate)", "SAP", "Microsoft"],
+      expArr: 35000, winProb: 0.5, renewalRisk: true, strategic: true
+    },
+    {
+      name: "Lundin Mining", tierOld: "Tier 2", tier: 2, arr: 44990, seats: 70, wapp: 43,
+      churn: 20, churnBand: "medium", slugs: 1, uf: "GO", partner: "Workise",
+      industry: "Metals & Mining", renewal: "2026-12-15", renewalLabel: "Dec 2026",
+      motion: "expand", priority: 2,
+      thesis: "Infrastructure growing but human engagement contracting (WAPP -19%, comms -21%). 97% AI credits consumed is the clearest single signal in the account — a warm, data-backed upsell to run NOW, not at renewal.",
+      levers: [
+        "AI upsell now — 97% credits consumed, immediate",
+        "Integrations stickiness — 0 of 250K actions; TOTVS in their bookmarks = ERP-connect appetite",
+        "Reactivation before Dec renewal — 56 MAU of 69 seats = ghost users; CPM-led intervention",
+        "Clarify Workise partner ownership of the growth motion"
+      ],
+      whitespace: "Global base-metals miner. Single slug = greenfield for multi-site expansion.",
+      systems: ["TOTVS (ERP)", "Azure SSO"],
+      expArr: 18000, winProb: 0.6, renewalRisk: true
+    },
+    {
+      name: "Profarma", tierOld: "Tier 1", tier: 1, arr: 39860, seats: 90, wapp: 64,
+      churn: 3.4, churnBand: "low", slugs: 5, uf: "RJ", partner: "Agile",
+      industry: "Healthcare Distribution", renewal: null, renewalLabel: "Verify",
+      motion: "expand", priority: 2,
+      thesis: "Strong engagement (WAPP 64/90, ~71% weekly active), low churn 3.4, 5 slugs, Agile as partner. Healthy expand-in-place account — drive breadth and product attach with the partner co-selling.",
+      levers: [
+        "Seat expansion on proven adoption (71% weekly active)",
+        "Co-sell with Agile partner — joint account plan",
+        "Product attach (AI, automations) to deepen",
+        "Replicate across the 5 slugs into adjacent functions"
+      ],
+      whitespace: "Listed distributor (PFRM3). Distribution/logistics ops = process-heavy, monday-native.",
+      systems: ["SAP", "Microsoft"],
+      expArr: 18000, winProb: 0.6, verify: true
+    },
+    {
+      name: "Comporte Participações", tierOld: "Tier 1", tier: 1, arr: 38411, seats: 80, wapp: 15,
+      churn: 29.6, churnBand: "medium", slugs: 1, uf: "SP", partner: "Nortrez",
+      industry: "Investment & Wealth / Transport holding", renewal: "2027-12-27", renewalLabel: "Dec 2027",
+      motion: "expand", priority: 3,
+      thesis: "28 of 80 ENT seats open (35% unused) but adoption accelerating (MAPP +41%, WAPP +25%). Integrations nearly untouched (7/250K) = biggest whitespace. Medium churn from concentrated usage — broaden active users to de-risk. Long runway favors land-and-expand.",
+      levers: [
+        "Fill 28 open ENT seats on rising momentum",
+        "Integrations conversation — 7 of 250K = largest unused capacity + stickiness gain",
+        "Forms re-land (expired trial)",
+        "AI expansion managing legacy-pricing framing; broaden active-user base (8/13 guests, 1/10 viewers active)"
+      ],
+      whitespace: "Transport/holding group. Verify true commercial baseline — R$38K against 80 ENT seats implies heavy discount.",
+      systems: ["Microsoft", "Finance systems (integrate)"],
+      expArr: 15000, winProb: 0.5, verify: true
+    },
+    {
+      name: "Grupo SADA", tierOld: "Tier 2", tier: 2, arr: 30780, seats: 135, wapp: 84,
+      churn: 2.4, churnBand: "low", slugs: 3, uf: "MG", partner: "a-players",
+      industry: "Road & Rail / Logistics", renewal: "2026-10-22", renewalLabel: "Oct 2026",
+      motion: "expand", priority: 2,
+      thesis: "Healthy account that has OUTGROWN its plan. Over-allocated (-19 seats, 154/135), AI at 92% limit with no add-on, Go-Enterprise flagged, churn 2.4. The growth thesis writes itself: true-up seats → attach AI → Enterprise into Oct renewal.",
+      levers: [
+        "Seat true-up NOW — close the -19 gap on Pro (most defensible lever in the book)",
+        "AI monetization — 92%+ credit limit, no add-on; convert before throttling/frustration",
+        "Enterprise motion — Go-Enterprise + locked permissions + no SSO = one upgrade unlocks all",
+        "Forms + CRM expired trials — diagnose blocker, then re-pitch"
+      ],
+      whitespace: "Logistics group, deeply embedded (1.4K boards, 2.9K dashboards, 181 workspaces). Co-sell with a-players.br.",
+      systems: ["SAP/TOTVS", "Microsoft"],
+      expArr: 16000, winProb: 0.7, renewalRisk: true
+    },
+    {
+      name: "Pacaembu Construtora", tierOld: "Tier 2", tier: 2, arr: 20520, seats: 90, wapp: 45,
+      churn: 4.1, churnBand: "low", slugs: 2, uf: "SP", partner: "Solonetwork",
+      industry: "Construction (Engineering Services)", renewal: "2027-05-15", renewalLabel: "May 2027",
+      motion: "expand", priority: 2,
+      thesis: "1,229 employees, only ~7% penetration — large whitespace. Seat-capped (89/90), MAPP +74, strongly adopting. Growth needs a tier uplift, not seat adds. CRM trial expired = clear cross-sell.",
+      levers: [
+        "Enterprise tier conversion — unlock seats beyond 90 cap + permissions for a 1,229-person org",
+        "AI add-on attach — in no-AI control group, usage supports monetizing",
+        "CRM re-engagement — revisit expired trial with proper rollout",
+        "Convert active viewers/guests (12 active viewers, 4 active guests); stabilize WAPP (-24%)"
+      ],
+      whitespace: "~7% of 1,229 employees penetrated. Construction PMO across sites. Co-sell Solonetwork.",
+      systems: ["SAP/TOTVS", "Microsoft"],
+      expArr: 14000, winProb: 0.6
+    },
+    {
+      name: "Gonvarri", tierOld: "Tier 2", tier: 2, arr: 18669, seats: 40, wapp: 6,
+      churn: 53.7, churnBand: "high", slugs: 1, uf: "SP", partner: null,
+      industry: "Metals & Mining (Steel processing)", renewal: "2028-02-20", renewalLabel: "Feb 2028 (BR)",
+      motion: "rescue", priority: 1,
+      thesis: "BR entity is the value & the risk: churn 56, WAPP -25%, comms -91% (most alarming metric in the book) — yet heavy footprint (269 boards, 295 integrations). Pattern = champion left / reorg / autopilot. Sister CO account renews imminently. Save play, then standardize across the ArcelorMittal-Gonvarri relationship.",
+      levers: [
+        "Re-engagement save: find the lost champion, book an EBR, rebuild active usage",
+        "Seat-capped (CRM 34/35, WM 6/5) — can't expand until re-engaged",
+        "CO sister account: secure imminent renewal, then activation + CRM re-land",
+        "Cross-sell narrative: BR depth = 'what good looks like' for the broader group"
+      ],
+      whitespace: "Part of Gonvarri/ArcelorMittal group — standardization story links to the ArcelorMittal account.",
+      systems: ["SAP", "Microsoft"],
+      expArr: 0, winProb: 0.4, renewalRisk: true
+    },
+    {
+      name: "BBM Logística", tierOld: "Tier 2", tier: 2, arr: 15960, seats: 70, wapp: 29,
+      churn: 1.1, churnBand: "low", slugs: 12, uf: "PR", partner: null,
+      industry: "Road & Rail / Logistics", renewal: null, renewalLabel: "Verify",
+      motion: "expand", priority: 2,
+      thesis: "Two entities: a healthy tenured engine (69/70 seats, churn 22, since 2019, Go-Enterprise + open Partner/Consulting opps) and a small at-risk one (churn 66, ~58 days to renewal, WAPP collapsed). Expand the engine, right-size the small one with SCC.",
+      levers: [
+        "Go-Enterprise on the main entity — seat-saturated, deep automation/integration, platform-flagged",
+        "Expired CRM trial re-land — Road & Rail firm with CRM-adjacent needs",
+        "Multi-entity Enterprise / consolidation across the parent",
+        "Coordinate SCC Solutions on usage-recovery for the at-risk small entity before renewal"
+      ],
+      whitespace: "12 slugs across the group = wide footprint. Multi-entity consolidation potential.",
+      systems: ["TOTVS", "Microsoft"],
+      expArr: 12000, winProb: 0.6, verify: true
+    },
+    {
+      name: "PRIO", tierOld: "Tier 2", tier: 2, arr: 14550, seats: 25, wapp: 16,
+      churn: 13, churnBand: "low", slugs: 1, uf: "RJ", partner: null,
+      industry: "Oil & Gas (Independent E&P)", renewal: "2026-07-14", renewalLabel: "Jul 2026",
+      motion: "expand", priority: 2,
+      thesis: "An ENTERPRISE customer behaving like a Pro one — bought top tier, uses almost none of what differentiates it (0 integrations, minimal automation, no AI, 1 workspace, 0 custom roles). Secure the near-term renewal, then drive DEPTH not seats.",
+      levers: [
+        "Secure renewal (~Jul 2026) — healthy adoption, low churn, defensible",
+        "Drive depth: activate integrations + automations + AI (the unused Enterprise value)",
+        "AI add-on — explicit no-AI control group, credits barely touched = clean greenfield",
+        "Check comms -27% dip: is usage concentrated in a small core team?"
+      ],
+      whitespace: "Largest independent O&G E&P in Brazil (PRIO3), fast-growing, acquisitive. Single workspace = massive expansion runway if depth lands.",
+      systems: ["SAP", "Microsoft"],
+      expArr: 12000, winProb: 0.55, renewalRisk: true
+    },
+    {
+      name: "Vedacit", tierOld: "Tier 1", tier: 1, arr: 12655, seats: 30, wapp: 16,
+      churn: 13.8, churnBand: "low", slugs: 2, uf: "SP", partner: null,
+      industry: "Chemicals & Materials (Construction)", renewal: "2026-12-15", renewalLabel: "Dec 2026",
+      motion: "expand", priority: 3,
+      thesis: "Over-allocated (-5 seats, 87–97% util, MAPP +31.8%) — demand outpacing contract. Two ENT products (Service + WM). Single churn signal is declining automation, yet using <1% of automation & integration quota — fixing it removes the signal AND deepens stickiness.",
+      levers: [
+        "Seat true-up into Dec co-term renewal (already over-allocated)",
+        "Automation/integration adoption — kills churn signal, builds value (primary success workstream)",
+        "AI expansion off legacy pricing — concentrated in a few power users today",
+        "Convert 9 guests + 28 viewers; assign a partner (slot empty)"
+      ],
+      whitespace: "Leading BR construction-chemicals brand. Multi-product groundwork already laid (Service + WM).",
+      systems: ["SAP", "Microsoft"],
+      expArr: 10000, winProb: 0.6, renewalRisk: true
+    }
+  ],
+
+  // ---- NEW LOGO TARGETS ----------------------------------------------------
+  // No BigBrain data (all prospects). Profiles below are from public knowledge
+  // and are clearly research/hypothesis, not CRM facts.
+  newLogos: [
+    { name: "Grupo Ultra", uf: "SP", partner: null, industry: "Energy / Fuel Distribution (Ipiranga, Ultragaz, Ultracargo)",
+      ticker: "UGPA3", entry: "Ultracargo terminal-ops PMO or Ultragaz field-ops coordination — one high-pain BU, land small.",
+      tier: 1, expArr: 40000 },
+    { name: "Grupo Votorantim", uf: "SP", partner: "Agile", industry: "Industrials / Cement / Energy (Auren parent)",
+      ticker: "Private (VSA)", entry: "Warm via Auren (portfolio company) + Agile partner. Cross-BU transformation PMO at the holding.",
+      tier: 1, expArr: 45000 },
+    { name: "Vibra Energia", uf: "RJ", partner: "Agile", industry: "Energy / Fuel Distribution (ex-BR Distribuidora)",
+      ticker: "VBBR3", entry: "Retail-network expansion & marketing campaign ops; Agile co-sell. Post-spinoff transformation agenda.",
+      tier: 1, expArr: 40000 },
+    { name: "Brava Energia", uf: "RJ", partner: null, industry: "Oil & Gas E&P (Enauta + 3R merger)",
+      ticker: "BRAV3", entry: "Post-merger integration PMO — textbook monday land. Two cultures, asset integration, urgent coordination need.",
+      tier: 1, expArr: 35000 },
+    { name: "Eneva", uf: "RJ", partner: null, industry: "Energy / Integrated Power & Gas",
+      ticker: "ENEV3", entry: "Capital projects / new thermal & gas assets — project portfolio management for a capex-heavy operator.",
+      tier: 2, expArr: 30000 },
+    { name: "MRV&Co", uf: "MG", partner: null, industry: "Construction / Homebuilding (largest in LatAm)",
+      ticker: "MRVE3", entry: "Direcional is the proof point — same vertical, same MG geography. Construction PMO across thousands of units.",
+      tier: 1, expArr: 45000, reference: "Direcional Engenharia" },
+    { name: "Axia Energia", uf: "RJ", partner: null, industry: "Energy (CEEE-G / renewables, ex-state genco)",
+      ticker: "Private", entry: "Post-privatization transformation — Sabesp-style agenda. New ownership, modernization mandate.",
+      tier: 2, expArr: 25000 },
+    { name: "Aegea Saneamento", uf: "SP", partner: null, industry: "Utilities / Water & Sanitation (largest private operator)",
+      ticker: "Private", entry: "Concession-rollout PMO — every new municipal concession is a project. Sabesp learnings transfer directly.",
+      tier: 1, expArr: 40000 },
+    { name: "Iguá Saneamento", uf: "SP", partner: null, industry: "Utilities / Water & Sanitation",
+      ticker: "Private (BNDES/IG4)", entry: "New concessions (e.g. Rio) = capital-project coordination. Water-sector peer reference to Sabesp/Aegea.",
+      tier: 2, expArr: 25000 },
+    { name: "Supergasbras", uf: "RJ", partner: null, industry: "Energy / LPG Distribution (Copagaz peer)",
+      ticker: "Private (SHV)", entry: "Field-ops & distribution-network coordination; campaign/asset workflows. Ultragaz-adjacent use case.",
+      tier: 2, expArr: 25000 }
+  ]
+};
+
+// ---- DERIVED: revised tierization model ------------------------------------
+// Tier = TOTAL ACCOUNT VALUE = current ARR + credible 12-mo expansion ARR,
+// scaled by strategic-footprint signals. Churn does NOT lower the tier — a
+// high-value at-risk account is a DEFEND priority, not a smaller account.
+// Churn instead sets the engagement POSTURE (Grow / Stabilize / Defend).
+function totalValue(a) { return a.arr + (a.expArr || 0); }
+function footprintMult(a) {
+  let m = 1;
+  if (a.strategic) m += 0.25;                 // hub-and-spoke template replication
+  if ((a.slugs || 1) >= 8) m += 0.15;         // wide internal spread
+  return m;
+}
+function scoreAccount(a) { return Math.round(totalValue(a) * footprintMult(a)); }
+function recommendTier(v, a) {
+  if (a.strategic) return "Strategic";
+  if (v >= 250000) return "Strategic";
+  if (v >= 90000)  return "Tier 1";
+  if (v >= 40000)  return "Tier 2";
+  return "Tier 3";
+}
+function posture(a) {
+  if (a.churnBand === "high") return "DEFEND";
+  if (a.churnBand === "medium") return "STABILIZE";
+  return "GROW";
+}
+TERRITORY.base.forEach(a => {
+  a.value12 = totalValue(a);
+  a.score = scoreAccount(a);
+  a.tierRec = recommendTier(a.score, a);
+  a.posture = posture(a);
+  a.tierChanged = a.tierRec !== a.tierOld;
+});
+
+window.TERRITORY = TERRITORY;
+// Real, dated trigger events from web research (June 2026). Each maps to a monday play.
+// snapshotDate is shown in UI; the live-API button can refresh per account.
+const TRIGGERS = {
+  snapshotDate: "2026-06-17",
+  byAccount: {
+    "Inpasa": [
+      {date:"2026-01", type:"Capital investment", text:"R$3.5B expansion package: 4 simultaneous plant projects (BA, GO Rio Verde, MT Rondonópolis + Nova Mutum phase 3). +50% capacity to 8.6B L/year.", play:"Multi-project PMO across 4 greenfield builds — exactly the cross-project visibility monday delivers.", src:"visaoagro/agfeed"},
+      {date:"2026-03", type:"New project", text:"Luís Eduardo Magalhães (BA) plant started operations; ANP authorized 470M L/year.", play:"Plant commissioning workflow + ramp coordination.", src:"movimentoeconomico"},
+      {date:"2025", type:"Scale", text:"R$14.9B revenue; largest LatAm grain-ethanol biorefinery. CEO Éder Lopes: 'one of the largest expansion cycles in Inpasa history.'", play:"AI agents for ops across an industrial footprint scaling 50% — the marquee net-new lane.", src:"agfeed"}
+    ],
+    "Sabesp": [
+      {date:"2026-04", type:"Capital investment", text:"Investor Day 2026: 2026-2030 capex raised R$64B→R$84B; record R$20B for 2026 alone (3x pre-privatization avg). R$39B contracted backlog.", play:"Capital-project PMO for the largest water-utility capex program in the country.", src:"infomoney/XP"},
+      {date:"2026-04", type:"Operational efficiency", text:"~30% headcount reduction + Zero-Based Budgeting (OBZ) implemented post-privatization.", play:"Do-more-with-less = work orchestration to absorb 30% fewer people running 3x the capex.", src:"infomoney"},
+      {date:"2026-04", type:"M&A / expansion", text:"CEO signals inorganic growth beyond São Paulo; segmenting strategy by geography & asset type.", play:"M&A integration + multi-geography PMO as Sabesp expands beyond SP.", src:"seudinheiro"},
+      {date:"2026-05", type:"Sector signal", text:"Copasa (MG) privatization 'Sabesp 2.0' bids opened; water-sector consolidation wave through 2026.", play:"Reference + new-logo bridge to Aegea/Iguá/Copasa.", src:"riotimes"}
+    ],
+    "Equatorial Energia": [
+      {date:"2025-10", type:"Digital transformation", text:"R$187M in digital-transformation projects in 2025; ranked #7 most innovative in BR electric sector (Valor Inovação 2025).", play:"Standardize transformation-program governance the central PMO replicates to 7 regionais.", src:"cenarioenergia"},
+      {date:"2026-05", type:"Regulatory", text:"Federal concession renewal (May 2026) requires grid digitization, data protection, annual capability proof across distribuidoras.", play:"Regulatory-program tracking + compliance workflows across 10 distribuidoras / 16 states.", src:"sul21"},
+      {date:"2026", type:"Innovation", text:"Roadmap: innovation hub, software factory, startup incubator, marketplace, WhatsApp service expansion.", play:"Innovation-portfolio + software-delivery (monday Dev) coordination.", src:"equatorial IR"}
+    ],
+    "PRIO": [
+      {date:"2025-11", type:"M&A", text:"Closed +40% stake & operatorship of Peregrino field (+40k bbl/day).", play:"Asset-integration PMO — absorbing operatorship of a major field.", src:"advfn"},
+      {date:"2026-03", type:"New project", text:"Wahoo first oil Mar–Apr 2026 (IBAMA license for 11-well tieback to FPSO Frade); +40k bbl/day potential.", play:"Subsea project delivery + drilling-campaign coordination.", src:"investidor10"},
+      {date:"2026", type:"Capital investment", text:"Production projected to double to 230–250k bbl/day in 2026; new drilling at Albacora Leste; $700M bond issued.", play:"Depth play: company doubling in size needs cross-asset operational orchestration, not 1 workspace.", src:"arevista"}
+    ]
+  },
+  // Pattern note for accounts not yet researched live
+  pending: ["Auren Energia","ArcelorMittal","Direcional Engenharia","Combio Energia","Lundin Mining","Profarma","Comporte Participações","Grupo SADA","Pacaembu Construtora","Gonvarri","BBM Logística","Vedacit"]
+};
+
+// Sales-play / product  ×  business-need matrix.
+// rows = monday products/plays; cols = business needs. cells: account names where the fit is live.
+const MATRIX = {
+  needs: ["Capital-project PMO","Transformation / efficiency","M&A / integration","Regulatory & compliance","AI / automation of ops","Cross-functional visibility","Field / distribution ops"],
+  plays: [
+    {play:"Work Management — Enterprise PMO", fit:{
+      "Capital-project PMO":["Sabesp","Inpasa","PRIO","Pacaembu","Direcional Engenharia","Eneva"],
+      "Transformation / efficiency":["Sabesp","Equatorial Energia","Auren Energia"],
+      "M&A / integration":["PRIO","Sabesp","Brava Energia"],
+      "Cross-functional visibility":["Equatorial Energia","Combio Energia","Grupo SADA"]
+    }},
+    {play:"AI Work Platform (agents/automations)", fit:{
+      "AI / automation of ops":["Inpasa","Lundin Mining","Combio Energia","Grupo SADA","Auren Energia","Equatorial Energia"],
+      "Transformation / efficiency":["Sabesp","Equatorial Energia"],
+      "Field / distribution ops":["Equatorial Energia","Vibra Energia"]
+    }},
+    {play:"monday CRM", fit:{
+      "Field / distribution ops":["BBM Logística","Grupo SADA","Vibra Energia","Supergasbras"],
+      "Cross-functional visibility":["Pacaembu","ArcelorMittal","Inpasa"]
+    }},
+    {play:"monday Dev (IT/eng)", fit:{
+      "AI / automation of ops":["Sabesp","Combio Energia"],
+      "Regulatory & compliance":["Equatorial Energia"],
+      "Cross-functional visibility":["Equatorial Energia"]
+    }},
+    {play:"Native automations (vs Power Automate)", fit:{
+      "Transformation / efficiency":["Equatorial Energia","Vedacit"],
+      "AI / automation of ops":["Equatorial Energia","Vedacit","PRIO"]
+    }},
+    {play:"Governance / Enterprise tier", fit:{
+      "Regulatory & compliance":["Sabesp","Equatorial Energia","Combio Energia"],
+      "Transformation / efficiency":["Combio Energia","Pacaembu","Grupo SADA"]
+    }}
+  ]
+};
+
+// New-logo partner update (column I): Votorantim + Vibra = Agile
+const NEWLOGO_PARTNERS = {"Grupo Votorantim":"Agile","Vibra Energia":"Agile"};
+
+// Deep-dossier data for researched public accounts. Others get a structured template
+// with "research pending" markers (honest) rather than invented facts.
+const DOSSIERS = {
+  "Sabesp": {
+    characteristics:"World's largest water utility by customer count. R$24B revenue (2025), 17.6M water/sewage connections, 371-373 municipalities (URAE-1 concession). Privatized Jul 2024 (State SP 50.26%→18% + golden share). NYSE: SBS / B3: SBSP3.",
+    directives:["Universalization to 99% water / 90% sewage by Dec 2029 (Factor-U/Factor-Q quality-linked revenue)","Execute record capex while managing leverage (net debt/EBITDA 1.9-2.3x)","Inorganic expansion beyond São Paulo, segmented by geography & asset type"],
+    clevel:[
+      {role:"CEO",agenda:"Deliver universalization ahead of schedule; prove privatized execution discipline."},
+      {role:"CFO (Szlak)",agenda:"Fund R$40-50B additional debt through 2030; manage FX (R$10.6B foreign debt); signaled interest in concession M&A (had circled Copasa)."},
+      {role:"COO / Engineering",agenda:"Execute R$20B 2026 capex across 373 municipalities — the PMO owner."},
+      {role:"CHRO",agenda:"Absorbed ~30% headcount cut + ZBB; now must run 3x capex with fewer people."}
+    ],
+    news:"Investor Day Apr 2026: capex 2026-30 raised R$64B→R$84B; record R$20B for 2026; R$39B contracted backlog; Q4'25 profit +87% to R$2.68B; R$15.2B invested in 2025.",
+    pnl:["Revenue R$24B (2025)","Q4'25 net profit +87% YoY to R$2.68B","Capex R$15.2B (2025) → R$20B (2026)","Net debt/EBITDA 1.9-2.3x, rising","P/E ~8.4x vs global water peers 16.2x"],
+    org:[["CEO","Strategy & privatization narrative"],["CFO","Capital allocation, M&A, FX"],["COO","Capex execution — PMO sponsor"],["Head of PMO","Owns R$84B program tracking"],["CHRO","30% leaner org + ZBB"],["CIO","Grid/system digitization"]]
+  },
+  "Equatorial Energia": {
+    characteristics:"Multi-utility group: 10 distribuidoras, 14M+ clients, 16 states. B3: EQTL3. Hub-and-spoke PMO (HQ Campinas + 7 regionais). #7 most innovative in BR electric sector (Valor 2025).",
+    directives:["4 pillars: operational efficiency, customer experience, technical/commercial loss reduction, energy transition","R$187M digital-transformation spend (2025)","Meet new federal concession-renewal terms (grid digitization, data protection)"],
+    clevel:[
+      {role:"CEO",agenda:"Consolidate multi-utility leadership; sustain innovation ranking."},
+      {role:"CFO",agenda:"Fund DX + grid investments across 10 distributors; capital discipline."},
+      {role:"Head of Digital & Innovation",agenda:"Owns DX platform, innovation hub, software factory, marketplace, WhatsApp service — THE buyer."},
+      {role:"Head of PMO (central)",agenda:"Standardize one operating model replicated to 7 regionais — the cascade lever."}
+    ],
+    news:"May 2026: federal concession renewal (with Light, Neoenergia, CPFL, EDP, Energisa) requires grid digitization + annual capability proof. 2025: R$187M DX; innovation-hub/software-factory roadmap.",
+    pnl:["10 distribuidoras / 14M+ clients","R$187M DX investment (2025)","R$600M+ in R&D/efficiency over 7 years","Multi-state regulated revenue base"],
+    org:[["CEO","Group strategy"],["CFO","Multi-distributor capital"],["Head Digital/Innovation","DX platform & innovation portfolio — primary buyer"],["Head of PMO Central","Hub-and-spoke cascade"],["7 Regional Directors","Spoke adoption owners"],["Head of Regulatory","Concession compliance"]]
+  },
+  "PRIO": {
+    characteristics:"Largest independent O&G producer in Brazil. B3: PRIO3. Strategy: acquire & revitalize mature offshore fields (Frade, Albacora Leste, Peregrino, Wahoo). ~$1.4B adj. EBITDA 2025.",
+    directives:["Double production to 230-250k bbl/day in 2026","Acquisition + operational-efficiency model; keep lifting cost low","Integrate Peregrino operatorship; bring Wahoo online"],
+    clevel:[
+      {role:"CEO (Roberto Monteiro)",agenda:"Scale via acquisition while protecting low-cost model; capital returns."},
+      {role:"CFO",agenda:"Manage $700M bond, FX impact on results, dividend policy framing."},
+      {role:"COO / Operations",agenda:"Integrate Peregrino + commission Wahoo + Albacora drilling — multi-asset coordination."},
+      {role:"Head of Projects/Subsea",agenda:"Wahoo tieback (11 wells to FPSO Frade), first oil Mar-Apr 2026."}
+    ],
+    news:"Nov 2025: closed +40% Peregrino (+40k bbl/d). Mar 2026: Wahoo first oil; production +46% Q4'25. 2026: targeting 230-250k bbl/d (doubling). $700M senior notes issued.",
+    pnl:["Adj. EBITDA ~$1.4B (2025)","Adj. net income ~$405M (2025)","Q4'25 net loss $185M (D&A + FX from Peregrino)","Production 164.8k boepd (May 2026)","$700M 5yr notes @ 6.75%"],
+    org:[["CEO","Acquisition strategy"],["CFO","Capital structure, dividends"],["COO","Multi-asset ops integration — buyer"],["Head of Projects","Subsea/drilling delivery"],["Head of IT/Digital","Single-workspace today = depth opportunity"]]
+  },
+  "Inpasa": {
+    characteristics:"Largest grain-ethanol biorefinery in Latin America. R$14.9B revenue (2024). 7 operating units (MT Sinop/Nova Mutum, MS Dourados/Sidrolândia, MA Balsas, + Paraguay). Founded 2006.",
+    directives:["Largest expansion cycle in company history: +50% capacity to 8.6B L/year","Integrate agriculture + energy + industry across new biorefineries","Biomass-origination plan to feed cogeneration"],
+    clevel:[
+      {role:"CEO (Éder Odvar Lopes)",agenda:"Execute R$3.5B+ expansion; consolidate LatAm grain-ethanol leadership."},
+      {role:"VP (Gustavo Mariano Oliveira)",agenda:"Site strategy & new-plant rollout (Rio Verde GO)."},
+      {role:"COO / Industrial",agenda:"4 simultaneous plant builds — the multi-project PMO owner."},
+      {role:"CFO",agenda:"Fund R$3.5B largely from own resources (R$2.77B Rio Verde)."}
+    ],
+    news:"R$3.5B package (Jan 2026): Rondonópolis MT + Nova Mutum phase 3. Rio Verde GO R$2.4B (2027). Luís Eduardo Magalhães BA started ops Mar 2026 (470M L/yr, ANP-authorized). Amaggi JV fell through → solo.",
+    pnl:["Revenue R$14.9B (2024)","R$3.5B+ expansion capex committed","+50% capacity → 8.6B L/year","4 simultaneous greenfield/expansion projects"],
+    org:[["CEO","Expansion strategy"],["VP","Site & rollout"],["COO Industrial","4-project PMO — buyer"],["CFO","R$3.5B funding"],["Head of Ops","Plant commissioning & ramp"]]
+  }
+};
+
+// apply new-logo partners
+TERRITORY.newLogos.forEach(n=>{if(NEWLOGO_PARTNERS[n.name])n.partner=NEWLOGO_PARTNERS[n.name];});
+
+</script>
+<script>
+const T = window.TERRITORY;
+const fmt = n => '$'+Math.round(n).toLocaleString();
+const fmtk = n => '$'+Math.round(n/1000)+'k';
+const tierClass = t => t==='Strategic'?'strategic':t==='Tier 1'?'t1':t==='Tier 2'?'t2':'t3';
+const tierColor = t => t==='Strategic'?'var(--strategic)':t==='Tier 1'?'var(--t1)':t==='Tier 2'?'var(--t2)':'var(--t3)';
+const postureClass = p => p.toLowerCase();
+
+// KPIs
+document.getElementById('kpi-arr').textContent = fmt(T.meta.baseARR);
+document.getElementById('kpi-pipe').textContent = fmt(T.base.reduce((s,a)=>s+(a.expArr||0),0));
+document.getElementById('kpi-new').textContent = fmt(T.newLogos.reduce((s,a)=>s+a.expArr,0));
+
+const TABS = [
+  ['summary','Executive Summary'],['heatmap','Heat Map'],['tiers','Tierization 2.0'],
+  ['triggers','Trigger Engine'],['matrix','Play × Need Matrix'],['pipeline3x','3× Pipeline'],
+  ['renewals','Renewals → Upsell'],['accounts','Account Dossiers'],['plays','Top Pipeline Plays'],
+  ['newlogo','New Logos'],['partners','Partner Plans'],['exec','Exec Targets'],
+  ['products','Product Lanes'],['swot','SWOT & Competition'],['cadence','Cadence & Messaging'],
+  ['quarter','Quarterly Plan']
+];
+const tabsEl = document.getElementById('tabs');
+TABS.forEach(([id,label],i)=>{
+  const b=document.createElement('div');b.className='tab'+(i===0?' active':'');b.textContent=label;
+  b.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    b.classList.add('active');showView(id);};
+  tabsEl.appendChild(b);
+});
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+
+const wrap = document.getElementById('wrap');
+function view(id,html){const d=document.createElement('div');d.className='view'+(id==='summary'?' active':'');d.id='view-'+id;d.innerHTML=html;wrap.appendChild(d);}
+// ===================== EXECUTIVE SUMMARY =====================
+(function(){
+  const defend = T.base.filter(a=>a.posture==='DEFEND');
+  const strategic = T.base.filter(a=>a.tierRec==='Strategic');
+  const t1 = T.base.filter(a=>a.tierRec==='Tier 1');
+  const atRiskARR = defend.reduce((s,a)=>s+a.arr,0);
+  const h1renewals = T.base.filter(a=>a.renewal && a.renewal<'2026-08-01');
+  view('summary',`
+    <div class="eyebrow">CRO Operating Review · FY2026</div>
+    <h2>The territory is $1.01M of installed ARR with $360K of credible expansion and $350K of new-logo upside — but the number is gated by two things: a $183K at-risk wall and an activation gap, not a hunting gap.</h2>
+    <p class="lede">Sixteen existing accounts across Utilities, Energy, Oil &amp; Gas, Construction and Infrastructure. The defining pattern in the book is that most accounts have <b>already paid for capacity they aren't using</b> — open seats, unconsumed AI credits, untouched automation/integration quota. Growth in 2026 is overwhelmingly an <b>expand-in-place + AI monetization</b> story, sequenced behind protecting the accounts that are quietly dying.</p>
+    <div class="grid g4" style="margin-bottom:18px">
+      <div class="card tile accent"><div class="lbl">Installed Base ARR</div><div class="val">${fmt(T.meta.baseARR)}</div><div class="sub">16 accounts · 2,195 seats</div></div>
+      <div class="card tile"><div class="lbl">Expansion Pipeline</div><div class="val" style="color:var(--green)">${fmt(T.base.reduce((s,a)=>s+(a.expArr||0),0))}</div><div class="sub">In-base upsell / cross-sell</div></div>
+      <div class="card tile"><div class="lbl">At-Risk ARR (Defend)</div><div class="val" style="color:var(--red)">${fmt(atRiskARR)}</div><div class="sub">${defend.map(a=>a.name).join(', ')}</div></div>
+      <div class="card tile"><div class="lbl">H1 Renewals</div><div class="val" style="color:var(--orange)">${h1renewals.length}</div><div class="sub">Before Aug 2026 — the gate</div></div>
+    </div>
+    <div class="grid g3">
+      <div class="card" style="padding:18px 20px">
+        <div class="section-h">The 3 strategic bets</div>
+        <div class="lever"><span class="n">1</span><div><b>Defend the $183K wall first.</b> Sabesp ($164K, churn 83) and Gonvarri BR (churn 56) are in freefall. No expansion number is real until these renewals are secured. Sabesp alone is 16% of the base.</div></div>
+        <div class="lever"><span class="n">2</span><div><b>Monetize AI across the book.</b> Six accounts are at/over AI-credit limits or sitting on unused credits (Sada 92%, Lundin 97%, Combio 105%, Auren overage, Inpasa 0/20K, Equatorial 0/40K). This is the single largest net-new lane and most of it is a today-conversation.</div></div>
+        <div class="lever"><span class="n">3</span><div><b>Convert paid-but-idle capacity.</b> Equatorial's 7 regionais, Comporte's 28 open seats, PRIO's unused Enterprise depth — ARR already collected with zero return. Activation, not new contracts.</div></div>
+      </div>
+      <div class="card" style="padding:18px 20px">
+        <div class="section-h">Tier mix (revised)</div>
+        <table><tbody>
+          <tr><td><span class="pill strategic">Strategic</span></td><td class="num mono">${strategic.length}</td><td class="num mono">${fmt(strategic.reduce((s,a)=>s+a.arr,0))}</td></tr>
+          <tr><td><span class="pill t1">Tier 1</span></td><td class="num mono">${t1.length}</td><td class="num mono">${fmt(t1.reduce((s,a)=>s+a.arr,0))}</td></tr>
+          <tr><td><span class="pill t2">Tier 2</span></td><td class="num mono">${T.base.filter(a=>a.tierRec==='Tier 2').length}</td><td class="num mono">${fmt(T.base.filter(a=>a.tierRec==='Tier 2').reduce((s,a)=>s+a.arr,0))}</td></tr>
+          <tr><td><span class="pill t3">Tier 3</span></td><td class="num mono">${T.base.filter(a=>a.tierRec==='Tier 3').length}</td><td class="num mono">${fmt(T.base.filter(a=>a.tierRec==='Tier 3').reduce((s,a)=>s+a.arr,0))}</td></tr>
+        </tbody></table>
+        <p class="note" style="margin-top:10px">Tier = current ARR + 12-mo expansion potential. Churn drives posture (Grow/Stabilize/Defend), not tier. See Tierization 2.0 tab.</p>
+      </div>
+      <div class="card" style="padding:18px 20px">
+        <div class="section-h">2026 number — bridge</div>
+        <div style="font-size:13.5px">
+          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><span>Protected base (ex-churn)</span><b class="mono">~$0.95M</b></div>
+          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><span>In-base expansion (weighted)</span><b class="mono" style="color:var(--green)">~$220K</b></div>
+          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><span>New-logo land (weighted)</span><b class="mono" style="color:var(--green)">~$120K</b></div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;font-weight:800"><span>Plausible FY-exit ARR</span><b class="mono" style="color:var(--purple-d)">~$1.29M</b></div>
+        </div>
+        <p class="note" style="margin-top:8px">Weighted at stated win-probabilities. Assumes Sabesp + Gonvarri saved at full value.</p>
+      </div>
+    </div>
+    <div class="callout warn" style="margin-top:18px"><b>Single most important action this quarter:</b> Sabesp renewal (Feb–May 2026) with a value-recovery plan led through partner Alest. It is the largest, riskiest, and most time-bound item in the territory. Everything else can wait a week; this cannot.</div>
+  `);
+})();
+
+// ===================== HEAT MAP =====================
+(function(){
+  const sorted=[...T.base].sort((a,b)=>b.value12-a.value12);
+  const cells=sorted.map(a=>{
+    const c=tierColor(a.tierRec);
+    const grad = a.posture==='DEFEND'?'linear-gradient(135deg,#E2445C,#B82B42)':
+                 a.posture==='STABILIZE'?'linear-gradient(135deg,#FDAB3D,#E08A1A)':
+                 `linear-gradient(135deg,${c},${c})`;
+    return `<div class="hcell" style="background:${grad}" onclick="openAccount('${a.name}')">
+      <span class="hbadge">${a.tierRec}</span>
+      <div><div class="hn">${a.name}</div><div class="ha">${fmtk(a.arr)}</div></div>
+      <div class="hm"><span>${a.uf} · ${a.seats} seats</span><span class="pill ${postureClass(a.posture)}" style="background:rgba(255,255,255,.22);color:#fff">${a.posture}</span></div>
+    </div>`;
+  }).join('');
+  view('heatmap',`
+    <div class="eyebrow">Territory Heat Map</div>
+    <h2>Sized by 12-month account value, colored by engagement posture</h2>
+    <p class="lede">Card color is the <b>posture</b> — red accounts are losing usage and must be defended before they're grown; orange need stabilizing; tier color (purple/teal/grey) marks healthy growth accounts. Click any account for its full plan.</p>
+    <div class="legend">
+      <span><span class="dot" style="background:var(--red)"></span> Defend — churn risk high</span>
+      <span><span class="dot" style="background:var(--orange)"></span> Stabilize — usage softening</span>
+      <span><span class="dot" style="background:var(--purple)"></span> Grow — Strategic/T1</span>
+      <span><span class="dot" style="background:var(--teal)"></span> Grow — T2</span>
+      <span><span class="dot" style="background:var(--t3)"></span> Grow — T3</span>
+    </div>
+    <div class="heat">${cells}</div>
+  `);
+})();
+// ===================== TIERIZATION 2.0 =====================
+(function(){
+  const rows=[...T.base].sort((a,b)=>b.value12-a.value12).map(a=>`
+    <tr style="cursor:pointer" onclick="openAccount('${a.name}')">
+      <td><b>${a.name}</b><br><span class="note">${a.uf} · ${a.industry}</span></td>
+      <td class="num mono">${fmt(a.arr)}${a.verify?'<span class="verify-dot" title="verify in BigBrain"></span>':''}</td>
+      <td class="num mono" style="color:var(--green)">+${fmtk(a.expArr||0)}</td>
+      <td class="num mono"><b>${fmtk(a.value12)}</b></td>
+      <td><span class="pill ${tierClass(a.tierOld)}">${a.tierOld}</span></td>
+      <td>${a.tierChanged?'→':''}</td>
+      <td><span class="pill ${tierClass(a.tierRec)}">${a.tierRec}</span></td>
+      <td><span class="pill ${postureClass(a.posture)}">${a.posture}</span></td>
+    </tr>`).join('');
+  view('tiers',`
+    <div class="eyebrow">Revised Tierization — "2.0+"</div>
+    <h2>Tier by total account value; posture by churn</h2>
+    <p class="lede">The original sheet tiers loosely track ARR but mix in judgment calls (Vedacit at $13K = Tier 1; Inpasa at $282K = Tier 2). The revision below makes the logic explicit and consistent: <b>Tier = current ARR + credible 12-month expansion potential</b>, with footprint multipliers for hub-and-spoke (Equatorial) and wide multi-slug spread. Critically, <b>churn does not lower a tier</b> — Sabesp is a $164K account whether or not it's at risk, so it stays Tier 1 and gets a DEFEND posture instead of a demotion.</p>
+    <div class="legend">
+      <span><b>Δ logic:</b></span>
+      <span>Inpasa T2→<b>Strategic</b> (largest + biggest AI upside)</span>
+      <span>Sabesp/Auren/Combio T2→<b>T1</b> (value ≥ $90K)</span>
+      <span>Vedacit/PRIO/Pacaembu/BBM →<b>T3</b> (value &lt; $40K)</span>
+    </div>
+    <div class="card" style="overflow:auto">
+      <table>
+        <thead><tr><th>Account</th><th class="num">ARR</th><th class="num">12-mo Exp.</th><th class="num">Acct Value</th><th>Tier 2.0</th><th></th><th>Revised</th><th>Posture</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+    <div class="grid g3" style="margin-top:18px">
+      <div class="card tile"><div class="lbl">Strategic + Tier 1</div><div class="val">${T.base.filter(a=>a.tierRec==='Strategic'||a.tierRec==='Tier 1').length} accts</div><div class="sub">${fmt(T.base.filter(a=>a.tierRec==='Strategic'||a.tierRec==='Tier 1').reduce((s,a)=>s+a.arr,0))} = ${Math.round(T.base.filter(a=>a.tierRec==='Strategic'||a.tierRec==='Tier 1').reduce((s,a)=>s+a.arr,0)/T.meta.baseARR*100)}% of base. Where your time goes.</div></div>
+      <div class="card tile"><div class="lbl">Coverage principle</div><div class="val">70 / 20 / 10</div><div class="sub">~70% of selling time on Strategic+T1, 20% on T2, 10% defend/automate T3 via partners + tech-touch.</div></div>
+      <div class="card tile"><div class="lbl">Verify flags <span class="verify-dot"></span></div><div class="val">${T.base.filter(a=>a.verify).length}</div><div class="sub">Accounts where ARR/renewal needs BigBrain confirmation before locking targets.</div></div>
+    </div>
+  `);
+})();
+
+// ===================== RENEWALS → UPSELL =====================
+(function(){
+  const withDates=T.base.filter(a=>a.renewal).sort((a,b)=>a.renewal.localeCompare(b.renewal));
+  const noDates=T.base.filter(a=>!a.renewal);
+  const items=withDates.map(a=>{
+    const risk=a.renewalRisk||a.posture==='DEFEND';
+    return `<div class="tl-item ${risk?'risk':''}">
+      <div class="tl-d">${a.renewalLabel} · ${a.name} ${risk?'⚠':''}</div>
+      <div class="tl-t"><b>${fmt(a.arr)}</b> · ${a.posture} · ${
+        a.posture==='DEFEND'?'Secure first, value-recovery plan — do NOT lead with upsell':
+        'Anchor expansion to the renewal: '+(a.levers[0])}</div>
+    </div>`;
+  }).join('');
+  view('renewals',`
+    <div class="eyebrow">Renewal-as-Upsell Engine</div>
+    <h2>Every renewal is a forcing function — sequenced by date and posture</h2>
+    <p class="lede">The renewal is the one moment the customer must engage commercially. The rule: <b>Defend-posture renewals are secured first with a value-recovery plan</b> (no upsell into a declining account); <b>Grow/Stabilize renewals carry the bundled expansion</b> (seat true-up + AI add-on + product attach) into the same paper. Start each motion 90–120 days out.</p>
+    <div class="callout warn"><b>Imminent:</b> Gonvarri Colombia sister account renews ~Jun 19 (days out per BigBrain) — secure immediately. Auren, Equatorial and Sabesp all land in the Feb–May 2026 window: that quarter is the territory's pivot point.</div>
+    <div class="grid g2">
+      <div class="card" style="padding:20px 22px"><div class="section-h">Renewal calendar</div><div class="timeline">${items}</div></div>
+      <div class="card" style="padding:20px 22px">
+        <div class="section-h">Renewal → Upsell playbook</div>
+        <div class="plan-row"><div class="d">T-120</div><div>Pull BigBrain health + entitlement gap (open seats, AI credits, automation/integration quota used vs paid). Identify the over-consumption or idle-capacity lever.</div></div>
+        <div class="plan-row"><div class="d">T-90</div><div>Executive Business Review booked. For Defend accounts: diagnose lost champion / reorg. For Grow: quantify value delivered + size the expansion.</div></div>
+        <div class="plan-row"><div class="d">T-60</div><div>Co-build the case with the channel partner. Present "renew + true-up + AI" as one number, framed as value already being consumed.</div></div>
+        <div class="plan-row"><div class="d">T-30</div><div>Paperwork + procurement. Lock co-term so future renewals consolidate into one motion.</div></div>
+        <div class="section-h" style="margin-top:18px">Renewal date to verify <span class="verify-dot"></span></div>
+        <p style="font-size:13px">${noDates.map(a=>a.name).join(', ')} — no confirmed renewal date in the data. Pull from BigBrain before building the timeline.</p>
+      </div>
+    </div>
+  `);
+})();
+// ===================== ACCOUNT PLANS =====================
+(function(){
+  const nav = T.base.map(a=>`<button data-acct="${a.name}" onclick="openAccount('${a.name}')">${a.name}</button>`).join('');
+  view('accounts',`
+    <div class="eyebrow">Account Plans · MEDDICC · 30-60-90</div>
+    <h2>Per-account operating plans</h2>
+    <p class="lede">Select an account. Each plan reads as a mini account review: thesis, expansion levers, system-of-record coexistence, MEDDICC with gaps, and a 30/60/90 sequence.</p>
+    <div class="acct-nav" id="acct-nav">${nav}</div>
+    <div id="acct-detail"></div>
+  `);
+})();
+
+function meddicc(a){
+  const econ = a.partner && a.partner!=='Unassigned' ? `Verify — co-sell with ${a.partner.split(' ')[0]} to reach budget owner` : 'GAP — economic buyer not yet mapped';
+  const pain = a.posture==='DEFEND' ? 'Declining usage / lost sponsorship — retention pain is acute and quantifiable' :
+    a.levers[0];
+  const comp = a.systems.some(s=>/Power Automate/i.test(s)) ? 'Power Automate (incumbent automation — displacement target)' :
+    a.systems.some(s=>/Jira/i.test(s)) ? 'Jira + Excel/shadow IT for cross-functional work' : 'Excel + email + shadow IT (status quo is the competitor)';
+  const champ = a.posture==='DEFEND' ? 'AT RISK — original champion likely gone; rebuild' : 'Power users identified in BigBrain — formalize as champion';
+  return [
+    ['Metrics', a.posture==='DEFEND'?'Reverse MAPP/WAPP decline; restore active-user %':'Seat utilization, AI-credit consumption, automation actions vs quota — all measurable in-product'],
+    ['Economic Buyer', econ],
+    ['Decision Criteria', 'Coexistence with '+a.systems[0]+'; activation/adoption proof; governance at scale'],
+    ['Decision Process', a.posture==='DEFEND'?'Renewal committee — retention-led':'Expansion via existing contract / renewal uplift'],
+    ['Paper Process', a.partner&&a.partner!=='Unassigned'?'Channel paper via '+a.partner.split(' ')[0]:'Direct — wire/BRL or USD per account'],
+    ['Identify Pain', pain],
+    ['Champion', champ],
+    ['Competition', comp]
+  ];
+}
+function plays(a){
+  // build top-5 plays from levers + standard motions
+  const base = a.levers.slice(0,4).map((l,i)=>{
+    const arr = Math.round((a.expArr||10000)*[0.4,0.3,0.2,0.1][i]);
+    const prob = a.posture==='DEFEND'?[0.5,0.3,0.3,0.2][i]:[0.7,0.55,0.45,0.35][i];
+    const ttv = ['30–60d','60–90d','90d','Q3+'][i];
+    return {play:l, arr, prob, ttv};
+  });
+  return base;
+}
+function dossierBlock(a){
+  const d = (typeof DOSSIERS!=='undefined') ? DOSSIERS[a.name] : null;
+  const trg = (typeof TRIGGERS!=='undefined' && TRIGGERS.byAccount[a.name]) ? TRIGGERS.byAccount[a.name] : null;
+  if(!d && !trg){
+    return `<div class="section-h">Deep dossier</div>
+      <div class="callout info" style="margin:0">Full dossier (characteristics, directives, C-level agenda, P&L, org chart, live triggers) is researched for the top public accounts (Sabesp, Equatorial, PRIO, Inpasa). For ${a.name}, hit <b>Refresh</b> on the Trigger Engine tab inside Claude.ai to pull it live, or run a research pass. Structured template ready — no invented facts.</div>`;
+  }
+  let html='';
+  if(trg){
+    html+=`<div class="section-h">News & trigger events <span class="note" style="font-weight:400">· ${TRIGGERS.snapshotDate}</span></div>`;
+    trg.forEach(e=>{ html+=`<div style="padding:7px 0;border-bottom:1px solid var(--line);font-size:13px"><span class="pill t1" style="margin-right:6px">${e.type}</span><span class="mono note">${e.date}</span> — ${e.text}<div style="color:var(--purple-d);margin-top:2px">▸ ${e.play}</div></div>`; });
+  }
+  if(d){
+    html+=`<div class="section-h">Company characteristics</div><p style="font-size:13.5px">${d.characteristics}</p>`;
+    html+=`<div class="section-h">Business directives & objectives</div>`+d.directives.map((x,i)=>`<div class="lever"><span class="n">${i+1}</span><div>${x}</div></div>`).join('');
+    html+=`<div class="section-h">C-level agenda</div>`+d.clevel.map(c=>`<div class="med" style="margin-bottom:8px"><b>${c.role}</b><span>${c.agenda}</span></div>`).join('');
+    html+=`<div class="section-h">P&L key points</div><p style="font-size:13px">`+d.pnl.map(p=>`<span class="sys-chip">${p}</span>`).join('')+`</p>`;
+    html+=`<div class="section-h">Org chart — stakeholders to map</div><table style="font-size:13px"><tbody>`+d.org.map(([r,f])=>`<tr><td style="font-weight:600;width:200px">${r}</td><td style="color:var(--ink-2)">${f}</td></tr>`).join('')+`</tbody></table>`;
+  }
+  return html;
+}
+function accountDetail(a){
+  const seatsUtil = Math.min(100, Math.round(a.wapp/a.seats*100));
+  const med = meddicc(a).map(([k,v])=>`<div class="med"><b>${k}</b><span>${v}</span></div>`).join('');
+  const lev = a.levers.map((l,i)=>`<div class="lever"><span class="n">${i+1}</span><div>${l}</div></div>`).join('');
+  const pl = plays(a).map(p=>`<tr><td>${p.play}</td><td class="num mono" style="color:var(--green)">${fmt(p.arr)}</td><td class="num mono">${Math.round(p.prob*100)}%</td><td class="num">${p.ttv}</td></tr>`).join('');
+  const sys = a.systems.map(s=>`<span class="sys-chip">${s}</span>`).join('');
+  const postureCallout = a.posture==='DEFEND'?
+    `<div class="callout warn"><b>DEFEND posture.</b> ${a.thesis}</div>`:
+    a.posture==='STABILIZE'?`<div class="callout info"><b>STABILIZE posture.</b> ${a.thesis}</div>`:
+    `<div class="callout ok"><b>GROW posture.</b> ${a.thesis}</div>`;
+  return `
+    <div class="card" style="padding:24px 26px">
+      <div class="acct-head">
+        <div style="flex:1;min-width:240px">
+          <h3>${a.name}</h3>
+          <div class="acct-meta">
+            <span class="pill ${tierClass(a.tierRec)}">${a.tierRec}</span>
+            <span class="pill ${postureClass(a.posture)}">${a.posture}</span>
+            <span class="m">${a.industry}</span><span class="m">· ${a.uf}</span>
+            <span class="m">· Renewal ${a.renewalLabel}</span>
+            ${a.partner?`<span class="m">· Partner: <b>${a.partner}</b></span>`:'<span class="m">· No partner</span>'}
+          </div>
+        </div>
+        <div style="text-align:right">
+          <div class="note">Current ARR</div><div style="font-size:24px;font-weight:800">${fmt(a.arr)}</div>
+          <div class="note" style="margin-top:4px">+ ${fmtk(a.expArr||0)} expansion @ ${Math.round((a.winProb||0.5)*100)}%</div>
+        </div>
+      </div>
+      ${postureCallout}
+      ${dossierBlock(a)}
+      <div class="grid g3" style="margin:6px 0 4px">
+        <div><div class="note">Seats</div><b class="mono">${a.seats}</b><div class="bar"><i style="width:${seatsUtil}%;background:${seatsUtil>90?'var(--orange)':'var(--green)'}"></i></div><div class="note">${a.wapp} WAPP (${seatsUtil}%)</div></div>
+        <div><div class="note">Churn risk</div><b class="mono"><span class="dot ${a.churnBand}"></span> ${a.churn} (${a.churnBand})</b></div>
+        <div><div class="note">Footprint</div><b class="mono">${a.slugs} slug${a.slugs>1?'s':''}</b></div>
+      </div>
+
+      <div class="section-h">Expansion levers</div>${lev}
+      <div class="section-h">Top pipeline plays</div>
+      <table><thead><tr><th>Play</th><th class="num">Exp. ARR</th><th class="num">Win %</th><th class="num">TTV</th></tr></thead><tbody>${pl}</tbody></table>
+      <div class="section-h">System of Record + System of Work</div>
+      <p style="font-size:13.5px;margin-bottom:8px">${sys}</p>
+      <p style="font-size:13px;color:var(--ink-2)">Position monday as the <b>system of work</b> orchestrating across the systems of record above — never a replacement. ${a.whitespace}</p>
+      <div class="section-h">MEDDICC</div><div class="meddicc">${med}</div>
+      <div class="section-h">30 / 60 / 90</div>
+      <div class="plan-row"><div class="d">30 days</div><div>${a.posture==='DEFEND'?'EBR booked; diagnose lost sponsorship; pull entitlement-gap report; renewal save plan drafted with '+(a.partner||'CS').split(' ')[0]+'.':'Confirm health + entitlement gap in BigBrain; align with '+(a.partner||'CS').split(' ')[0]+'; open the '+a.levers[0].split(':')[0].toLowerCase()+' conversation.'}</div></div>
+      <div class="plan-row"><div class="d">60 days</div><div>${a.posture==='DEFEND'?'Re-activation workstream live (managed services / partner); leading metrics trending up before any commercial ask.':'Quantify value delivered; size the bundled expansion; map economic buyer; build business case.'}</div></div>
+      <div class="plan-row"><div class="d">90 days</div><div>${a.posture==='DEFEND'?'Renewal secured at full value; convert to Stabilize; THEN introduce expansion.':'Land expansion / true-up; set co-term; plant next product (AI / CRM / Dev) for the following cycle.'}</div></div>
+    </div>`;
+}
+function openAccount(name){
+  // ensure accounts tab active
+  document.querySelectorAll('.tab').forEach((t,i)=>{t.classList.toggle('active',TABS[i][0]==='accounts');});
+  showView('accounts');
+  const a=T.base.find(x=>x.name===name);
+  document.getElementById('acct-detail').innerHTML=accountDetail(a);
+  document.querySelectorAll('#acct-nav button').forEach(b=>b.classList.toggle('active',b.dataset.acct===name));
+  document.getElementById('acct-detail').scrollIntoView({behavior:'smooth',block:'start'});
+}
+// default-open first account
+setTimeout(()=>{const a=T.base[0];const d=document.getElementById('acct-detail');if(d){d.innerHTML=accountDetail(a);document.querySelector('#acct-nav button').classList.add('active');}},0);
+// ===================== TOP PIPELINE PLAYS =====================
+(function(){
+  const allPlays=[];
+  T.base.forEach(a=>{
+    if(a.posture==='DEFEND') return; // defend accounts are save plays, listed separately
+    plays(a).forEach((p,i)=>{ if(i<2) allPlays.push({acct:a.name,tier:a.tierRec,...p}); });
+  });
+  allPlays.sort((x,y)=>(y.arr*y.prob)-(x.arr*x.prob));
+  const top=allPlays.slice(0,20).map((p,i)=>`<tr>
+    <td class="mono" style="color:var(--ink-3)">${String(i+1).padStart(2,'0')}</td>
+    <td><b>${p.acct}</b> <span class="pill ${tierClass(p.tier)}" style="margin-left:4px">${p.tier}</span></td>
+    <td>${p.play}</td>
+    <td class="num mono" style="color:var(--green)">${fmt(p.arr)}</td>
+    <td class="num mono">${Math.round(p.prob*100)}%</td>
+    <td class="num mono accent-l">${fmt(p.arr*p.prob)}</td>
+    <td class="num">${p.ttv}</td></tr>`).join('');
+  const wtd=allPlays.slice(0,20).reduce((s,p)=>s+p.arr*p.prob,0);
+  view('plays',`
+    <div class="eyebrow">Top 20 Pipeline Plays</div>
+    <h2>Ranked by weighted ARR (Exp. × Win %)</h2>
+    <p class="lede">Growth plays only — Defend-account save motions are tracked separately in the renewal engine. Weighted total of the top 20: <b style="color:var(--purple-d)">${fmt(wtd)}</b>.</p>
+    <div class="card" style="overflow:auto"><table>
+      <thead><tr><th>#</th><th>Account</th><th>Play</th><th class="num">Exp. ARR</th><th class="num">Win %</th><th class="num">Weighted</th><th class="num">TTV</th></tr></thead>
+      <tbody>${top}</tbody></table></div>
+  `);
+})();
+
+// ===================== NEW LOGOS =====================
+(function(){
+  const cards=T.newLogos.map(n=>`
+    <div class="card" style="padding:18px 20px">
+      <div style="display:flex;justify-content:space-between;align-items:start">
+        <div><h4 style="font-size:16px">${n.name}</h4><div class="note">${n.uf} · ${n.ticker}</div></div>
+        <span class="pill ${tierClass('Tier '+n.tier)}">Tier ${n.tier}</span>
+      </div>
+      <p style="font-size:12.5px;color:var(--ink-2);margin:8px 0">${n.industry}</p>
+      <div class="section-h" style="margin:10px 0 6px">Land motion</div>
+      <p style="font-size:13px">${n.entry}</p>
+      ${n.reference?`<div class="callout ok" style="margin:10px 0 0;padding:8px 12px;font-size:12.5px"><b>Reference sell:</b> use ${n.reference} (won, same vertical) as the proof point.</div>`:''}
+      ${n.partner?`<p class="note" style="margin-top:8px">Co-sell: <b>${n.partner}</b></p>`:''}
+      <p class="note" style="margin-top:6px">Target land: <b style="color:var(--green)">${fmtk(n.expArr)}</b> first-year</p>
+    </div>`).join('');
+  view('newlogo',`
+    <div class="eyebrow">New-Logo Strategy · Seed → Expand → Standardize → Platform</div>
+    <h2>10 named targets — land small on one high-pain BU, then expand</h2>
+    <p class="lede">All ten are major Brazilian energy, utility, O&amp;G and construction names. The motion isn't a big first deal — it's finding one acute coordination pain (post-merger integration, concession rollout, capital-project PMO, campaign ops) and landing a beachhead. <b>Profiles below are public-knowledge hypotheses, not CRM facts</b> — validate before outreach. Two have warm bridges already.</p>
+    <div class="callout info"><b>Two warm paths to start:</b> <b>Brava Energia</b> (Enauta + 3R post-merger integration is a textbook monday land), and <b>MRV&amp;Co</b> (Direcional is already a happy customer in the same vertical and state — a clean reference sell). <b>Votorantim</b> is reachable through your Auren relationship + Agile partner.</p>
+    <div class="grid g3">${cards}</div>
+  `);
+})();
+
+// ===================== PARTNER PLANS =====================
+(function(){
+  const partnerMap={};
+  T.base.forEach(a=>{ if(a.partner&&a.partner!=='Unassigned'){const key=a.partner.split(' ')[0].replace('(CO)','').trim();(partnerMap[key]=partnerMap[key]||[]).push(a);} });
+  const blocks=Object.entries(partnerMap).map(([p,accts])=>`
+    <div class="card" style="padding:18px 20px">
+      <h4 style="font-size:16px;color:var(--purple-d)">${p}</h4>
+      <p class="note" style="margin:4px 0 10px">${accts.length} account${accts.length>1?'s':''} · ${fmt(accts.reduce((s,a)=>s+a.arr,0))} ARR</p>
+      ${accts.map(a=>`<div class="lever"><span class="dot ${a.churnBand}"></span><div><b>${a.name}</b> — ${a.posture==='DEFEND'?'joint save plan: partner runs on-the-ground re-activation while you own the EBR + commercial.':'joint expansion: partner delivers adoption/consulting, you own the '+a.levers[0].split(':')[0].toLowerCase()+'.'}</div></div>`).join('')}
+    </div>`).join('');
+  const unassigned=T.base.filter(a=>!a.partner||a.partner==='Unassigned');
+  view('partners',`
+    <div class="eyebrow">Channel Co-Sell</div>
+    <h2>Partner-by-account joint action plans</h2>
+    <p class="lede">Most of the base is partner-managed. The joint model: <b>the partner owns adoption, managed services and on-the-ground delivery; you own the executive relationship, the value narrative and the commercial.</b> Defend accounts get a joint save plan; Grow accounts get a joint expansion plan.</p>
+    <div class="grid g2">${blocks}</div>
+    <div class="callout warn" style="margin-top:16px"><b>Partner gaps:</b> ${unassigned.map(a=>a.name).join(', ')} have no assigned partner. ${T.base.find(a=>a.name==='Equatorial Energia')?'Equatorial is flagged as wanting <b>Agile</b> — resolve the Solonetwork→Agile question, as it owns your top Strategic account.':''} Vedacit's partner slot is empty entirely.</div>
+  `);
+})();
+// ===================== EXEC TARGETS =====================
+(function(){
+  const targets=[
+    ['Equatorial Energia','Head of PMO / Diretor de Transformação','Hub-and-spoke PMO owner — controls the cascade to 7 regionais. The single highest-leverage relationship in the territory.','Standardize one operating model the PMO replicates; kill Power Automate instability.'],
+    ['Sabesp','CIO / Diretor de Operações','Post-privatization transformation sponsor at a newly-private 15k-person utility.','Re-establish value before renewal; tie monday to the privatization efficiency mandate.'],
+    ['Inpasa','COO / Diretor Industrial','Owns the operational footprint where AI agents create measurable productivity.','From 0 AI usage to agent-led ops across a deeply-embedded base.'],
+    ['Combio Energia','CFO / Diretor de Tecnologia','630-person scale crossing the Enterprise-governance threshold; AI already over quota.','Govern + monetize the usage that already exists.'],
+    ['ArcelorMittal','Head of Operations (MG)','Owns the healthy maxed-out main account and the at-risk shared one.','Standardize across entities; expand the main, rescue the shared.'],
+    ['Auren Energia','Head of Operations / PMO','Owns multi-BU energy operations where seat + AI overage is live.','Convert self-evident overage into a clean expansion.'],
+    ['Direcional Engenharia','Head of Engineering / PMO','~95% weekly-active across 110 seats — already a believer; the expansion sponsor.','Scale the proven model into new sites and products.']
+  ];
+  const rows=targets.map(([acct,role,why,hyp])=>`<tr>
+    <td><b>${acct}</b></td><td>${role}</td><td style="font-size:12.5px">${why}</td>
+    <td style="font-size:12.5px;color:var(--purple-d)">${hyp}</td></tr>`).join('');
+  view('exec',`
+    <div class="eyebrow">Top Executive Targets</div>
+    <h2>Where executive access converts to ARR</h2>
+    <p class="lede">Named individuals aren't in the BigBrain data, so these are <b>target roles + executive hypotheses</b> by account. Prioritized by leverage: the Equatorial PMO leader sits at the top because one relationship unlocks seven regionais.</p>
+    <div class="card" style="overflow:auto"><table>
+      <thead><tr><th>Account</th><th>Target role</th><th>Why this person</th><th>Executive hypothesis</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>
+    <div class="callout info" style="margin-top:16px"><b>Discovery action:</b> for each target, map the named individual via LinkedIn + the channel partner before first touch. The partner usually already knows the buyer — use them.</div>
+  `);
+})();
+
+// ===================== PRODUCT LANES =====================
+(function(){
+  const lanes=[
+    ['AI Work Platform','var(--pink)',
+      T.base.filter(a=>/AI/i.test(a.thesis)||a.levers.some(l=>/AI/i.test(l))),
+      'Largest net-new lane. Six accounts are at/over AI limits or sitting on unused credits. Most are a today-conversation, independent of renewal timing.'],
+    ['Work Management / PMO','var(--purple)',
+      T.base.filter(a=>/PMO|transformation|project|portfolio/i.test(a.thesis+a.whitespace)),
+      'The core. Equatorial (hub-and-spoke PMO), Sabesp, Direcional, Pacaembu — capital-project and transformation PMO across utilities, energy and construction.'],
+    ['CRM','var(--green)',
+      T.base.filter(a=>/CRM/i.test(a.levers.join())),
+      'Cross-sell into accounts with expired CRM trials — warm, not cold. Pacaembu, BBM, ArcelorMittal, Inpasa, Gonvarri, Sada all trialed and lapsed.'],
+    ['monday Dev','var(--teal)',
+      T.base.filter(a=>/Dev/i.test(a.levers.join()+a.thesis)),
+      'IT/engineering coordination alongside Jira. Sabesp and Combio have expired Dev trials = known unconverted need.']
+  ];
+  const blocks=lanes.map(([name,color,accts,desc])=>`
+    <div class="card" style="padding:18px 20px;border-top:4px solid ${color}">
+      <h4 style="font-size:16px">${name}</h4>
+      <p style="font-size:13px;color:var(--ink-2);margin:8px 0 12px">${desc}</p>
+      <div class="section-h" style="margin:0 0 8px">Target accounts (${accts.length})</div>
+      ${accts.slice(0,8).map(a=>`<span class="sys-chip" onclick="openAccount('${a.name}')" style="cursor:pointer">${a.name}</span>`).join('')||'<span class="note">—</span>'}
+    </div>`).join('');
+  view('products',`
+    <div class="eyebrow">Product Lanes · Coexistence-First</div>
+    <h2>Four lanes, mapped to the installed base</h2>
+    <p class="lede">monday is positioned as the <b>system of work</b> orchestrating across SAP, Microsoft, Jira, ServiceNow and Power Automate — never a rip-and-replace. Each lane below lists the accounts where the signal already exists in BigBrain (expired trials, overage, flagged opportunities).</p>
+    <div class="grid g2">${blocks}</div>
+  `);
+})();
+
+// ===================== SWOT & COMPETITION =====================
+(function(){
+  view('swot',`
+    <div class="eyebrow">Territory SWOT + Competitive Landscape</div>
+    <h2>The real competitor is inertia, not a vendor</h2>
+    <p class="lede">Across this book, the dominant competition isn't ServiceNow or Asana — it's Excel, email, Power Automate and shadow IT holding the status quo together. Displacement is mostly about making paid-for capacity actually used.</p>
+    <div class="swot">
+      <div class="q s"><h4>Strengths</h4><ul>
+        <li>$1.01M installed base across resilient infrastructure verticals</li>
+        <li>Several deeply-embedded reference accounts (Direcional ~95% weekly active, Inpasa, Combio 24 slugs)</li>
+        <li>Strong channel coverage (Solonetwork, Agile, Alest, a-players, Davinci, SCC, Workise)</li>
+        <li>Paid-but-unused capacity = low-friction expansion already on the books</li>
+      </ul></div>
+      <div class="q w"><h4>Weaknesses</h4><ul>
+        <li>$183K at-risk wall (Sabesp + Gonvarri) concentrated in few accounts</li>
+        <li>Activation gap: open seats &amp; idle AI credits across the book = value not landed</li>
+        <li>Partner ownership ambiguity (Equatorial: Solonetwork vs desired Agile; Vedacit unassigned)</li>
+        <li>Several Enterprise accounts using product like Pro (PRIO) — fragile stickiness</li>
+      </ul></div>
+      <div class="q o"><h4>Opportunities</h4><ul>
+        <li>AI monetization across 6+ accounts at/over credit limits</li>
+        <li>Equatorial hub-and-spoke = template-replication ARR engine (7 regionais)</li>
+        <li>Warm CRM/Dev/Forms re-lands from expired trials (not cold)</li>
+        <li>New-logo land via post-merger (Brava) &amp; reference sell (MRV via Direcional)</li>
+        <li>Privatization wave (Sabesp, Axia) = transformation budgets</li>
+      </ul></div>
+      <div class="q t"><h4>Threats</h4><ul>
+        <li><b>Excel + email + shadow IT</b> — the default for cross-functional work</li>
+        <li><b>Power Automate</b> (Equatorial) — incumbent automation creating instability</li>
+        <li><b>Jira + ServiceNow + SAP</b> positioned as "we already have a tool"</li>
+        <li>Champion loss / reorg (Gonvarri, Sabesp) silently killing adoption</li>
+        <li>Macro: FX (USD/BRL) pressure on USD-denominated contracts</li>
+      </ul></div>
+    </div>
+    <div class="card" style="padding:18px 20px;margin-top:16px">
+      <div class="section-h">Competitive positioning by system of record</div>
+      <table><thead><tr><th>Incumbent</th><th>Their role (system of record)</th><th>monday's role (system of work)</th></tr></thead><tbody>
+        <tr><td><b>SAP / Oracle</b></td><td>Finance, ERP, transactional truth</td><td>Process execution, project delivery, business coordination on top</td></tr>
+        <tr><td><b>Salesforce</b></td><td>CRM record of customer</td><td>Campaign intake, creative workflow, pre-sales planning, resource allocation</td></tr>
+        <tr><td><b>Jira</b></td><td>Dev backlog &amp; sprints</td><td>Portfolio visibility, exec reporting, cross-functional coordination</td></tr>
+        <tr><td><b>ServiceNow</b></td><td>ITSM record</td><td>Business workflow orchestration, transformation initiatives, PMO visibility</td></tr>
+        <tr><td><b>Power Automate</b></td><td>Point automation (brittle)</td><td>Native automations + integrations — stability + consumption (Equatorial migration)</td></tr>
+        <tr><td><b>Excel / Email</b></td><td>The actual incumbent</td><td>Single source of work truth; replaces the spreadsheet sprawl</td></tr>
+      </tbody></table>
+    </div>
+  `);
+})();
+// ===================== TRIGGER ENGINE (dynamic + live refresh) =====================
+(function(){
+  view('triggers',`
+    <div class="eyebrow">Trigger-Based Pipeline Engine</div>
+    <h2>Real events, each mapped to a play</h2>
+    <p class="lede">Triggers are the reason to reach out now. Below are <b>real, dated, sourced</b> events for the highest-value public accounts (snapshot ${TRIGGERS.snapshotDate}). The <b>Refresh</b> button pulls fresh headlines live when you're running this inside Claude.ai; outside it, it re-renders the snapshot and tells you so.</p>
+    <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap">
+      <button id="refreshBtn" onclick="refreshTriggers()" style="padding:10px 18px;border:none;border-radius:9px;background:var(--purple);color:#fff;font-family:var(--sans);font-weight:700;font-size:13.5px;cursor:pointer;display:flex;align-items:center;gap:8px">
+        <span id="refreshSpin">↻</span> Refresh triggers (live)</button>
+      <span class="note" id="refreshStatus">Snapshot from web research, ${TRIGGERS.snapshotDate}.</span>
+    </div>
+    <div id="triggerList"></div>
+    <div class="callout info" style="margin-top:16px"><b>Pattern for the other ${TRIGGERS.pending.length} accounts:</b> ${TRIGGERS.pending.join(', ')} — the engine is built; hit Refresh inside Claude.ai to populate them live, or re-run a research pass. Each trigger auto-maps to a play and feeds the 3× pipeline math.</div>
+  `);
+  renderTriggers();
+})();
+
+function renderTriggers(){
+  const el=document.getElementById('triggerList'); if(!el) return;
+  const typeColor={"Capital investment":"var(--green)","M&A":"var(--pink)","M&A / integration":"var(--pink)","M&A / expansion":"var(--pink)","New project":"var(--purple)","Digital transformation":"var(--teal)","Operational efficiency":"var(--orange)","Regulatory":"var(--red)","Scale":"var(--green)","Innovation":"var(--teal)","Sector signal":"var(--ink-3)"};
+  let html='';
+  for(const [acct,evs] of Object.entries(TRIGGERS.byAccount)){
+    const a=T.base.find(x=>x.name===acct);
+    html+=`<div class="card" style="padding:16px 20px;margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <h4 style="font-size:16px;cursor:pointer" onclick="openAccount('${acct}')">${acct} <span class="note" style="font-weight:400">${a?'· '+a.tierRec+' · '+a.posture:''}</span></h4>
+        <span class="note">${evs.length} live triggers</span>
+      </div>`;
+    evs.forEach(e=>{
+      const c=typeColor[e.type]||"var(--purple)";
+      html+=`<div style="padding:10px 0;border-bottom:1px solid var(--line)">
+        <div style="display:flex;gap:8px;align-items:center;margin-bottom:3px">
+          <span class="pill" style="background:${c};color:#fff">${e.type}</span>
+          <span class="mono note">${e.date}</span><span class="note">· ${e.src}</span>
+        </div>
+        <div style="font-size:13.5px">${e.text}</div>
+        <div style="font-size:13px;color:var(--purple-d);margin-top:4px">▸ Play: ${e.play}</div>
+      </div>`;
+    });
+    html+=`</div>`;
+  }
+  el.innerHTML=html;
+}
+
+// Live refresh via Anthropic API (works inside Claude.ai artifact runtime)
+async function refreshTriggers(){
+  const status=document.getElementById('refreshStatus');
+  const spin=document.getElementById('refreshSpin');
+  spin.textContent='⏳'; status.textContent='Fetching live triggers…';
+  const accounts=Object.keys(TRIGGERS.byAccount).concat(TRIGGERS.pending).slice(0,6);
+  try{
+    const resp=await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        model:"claude-sonnet-4-6",max_tokens:1500,
+        messages:[{role:"user",content:`For these Brazilian companies in energy/utilities/oil&gas/construction: ${accounts.join(', ')}. Find the single most recent significant business trigger event (capital investment, M&A, new project, leadership change, regulatory change, AI initiative) for each. Return ONLY valid JSON, no markdown: {"AccountName":{"date":"YYYY-MM","type":"...","text":"one sentence","play":"how monday.com helps"}}`}],
+        tools:[{type:"web_search_20250305",name:"web_search"}]
+      })
+    });
+    const data=await resp.json();
+    const txt=data.content.filter(b=>b.type==="text").map(b=>b.text).join("").replace(/```json|```/g,"").trim();
+    const fresh=JSON.parse(txt);
+    for(const [acct,ev] of Object.entries(fresh)){
+      TRIGGERS.byAccount[acct]=TRIGGERS.byAccount[acct]||[];
+      TRIGGERS.byAccount[acct].unshift({...ev,src:"live"});
+    }
+    renderTriggers();
+    status.textContent='Updated live '+new Date().toLocaleString();
+  }catch(err){
+    status.textContent='Live refresh needs the Claude.ai runtime (API blocked here). Showing snapshot from '+TRIGGERS.snapshotDate+'.';
+  }
+  spin.textContent='↻';
+}
+
+// ===================== PLAY × NEED MATRIX =====================
+(function(){
+  const needs=MATRIX.needs;
+  let head='<th style="min-width:200px">Sales play / product</th>'+needs.map(n=>`<th style="font-size:10px;writing-mode:vertical-rl;transform:rotate(180deg);height:120px;white-space:nowrap">${n}</th>`).join('');
+  let rows=MATRIX.plays.map(p=>{
+    let cells=needs.map(n=>{
+      const accts=(p.fit[n]||[]);
+      if(!accts.length) return '<td style="text-align:center;color:var(--line)">·</td>';
+      const intensity=Math.min(accts.length/4,1);
+      const bg=`rgba(97,97,255,${0.12+intensity*0.55})`;
+      const col=intensity>0.5?'#fff':'var(--purple-d)';
+      return `<td style="text-align:center;background:${bg};color:${col};font-weight:700;font-size:11px;cursor:default" title="${accts.join(', ')}">${accts.length}</td>`;
+    }).join('');
+    return `<tr><td style="font-weight:600;font-size:13px">${p.play}</td>${cells}</tr>`;
+  }).join('');
+  view('matrix',`
+    <div class="eyebrow">Sales-Play × Business-Need Matrix</div>
+    <h2>Where each product meets a real account need</h2>
+    <p class="lede">Rows are monday plays/products; columns are the business needs surfaced in the account data and triggers. Each cell shows <b>how many accounts</b> have that fit live — darker = more accounts. Hover a cell to see which accounts. This is your targeting grid: pick a play, see where it lands.</p>
+    <div class="card" style="overflow:auto;padding:14px"><table style="font-size:12px"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="callout info" style="margin-top:14px"><b>Read it two ways:</b> down a column to see every play that serves one need (e.g. "Capital-project PMO" → Work Management for Sabesp, Inpasa, PRIO…); across a row to see a product's whole addressable set (e.g. AI Work Platform lands in 6+ accounts today).</div>
+  `);
+})();
+
+// ===================== 3x PIPELINE =====================
+(function(){
+  const expBase=T.base.reduce((s,a)=>s+(a.expArr||0),0);
+  const expNew=T.newLogos.reduce((s,a)=>s+a.expArr,0);
+  const totalPipe=expBase+expNew;
+  view('pipeline3x',`
+    <div class="eyebrow">3× Pipeline Coverage</div>
+    <h2>Build pipeline to 3× quota</h2>
+    <p class="lede">Pipeline coverage = total qualified pipeline ÷ quota. The CRO benchmark is <b>3×</b> — three dollars of pipeline for every dollar of quota, because not every deal closes. Enter your annual quota and the model sizes the gap and tells you how much more pipeline to generate.</p>
+    <div class="card" style="padding:20px 22px;margin-bottom:16px">
+      <div style="display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap">
+        <div><label class="note" style="display:block;margin-bottom:4px">Your annual quota (USD)</label>
+          <input id="quotaIn" type="number" value="600000" oninput="calc3x()" style="font-family:var(--mono,monospace);font-size:18px;padding:9px 12px;border:2px solid var(--purple);border-radius:9px;width:200px"></div>
+        <div><label class="note" style="display:block;margin-bottom:4px">Coverage target</label>
+          <select id="covIn" onchange="calc3x()" style="font-size:16px;padding:10px;border:1px solid var(--line);border-radius:9px"><option value="3" selected>3× (CRO standard)</option><option value="4">4×</option><option value="5">5× (enterprise/long-cycle)</option></select></div>
+        <span class="note" style="margin-bottom:8px">Quota from github monday_panel — edit to your actual number.</span>
+      </div>
+    </div>
+    <div class="grid g4" id="pipe3xKpis"></div>
+    <div class="card" style="padding:20px 22px;margin-top:16px">
+      <div class="section-h">Pipeline sources toward the target</div>
+      <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line)"><span>In-base expansion (16 accounts)</span><b class="mono" style="color:var(--green)">${fmt(expBase)}</b></div>
+      <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line)"><span>New-logo land (10 targets)</span><b class="mono" style="color:var(--green)">${fmt(expNew)}</b></div>
+      <div style="display:flex;justify-content:space-between;padding:9px 0;font-weight:800"><span>Total identified pipeline</span><b class="mono accent-l">${fmt(totalPipe)}</b></div>
+    </div>
+    <div id="pipe3xGap" style="margin-top:16px"></div>
+  `);
+  window.__pipe={expBase,expNew,totalPipe};
+  setTimeout(calc3x,0);
+})();
+function calc3x(){
+  const q=+document.getElementById('quotaIn').value||0;
+  const cov=+document.getElementById('covIn').value||3;
+  const target=q*cov;
+  const {totalPipe}=window.__pipe;
+  const gap=target-totalPipe;
+  const ratio=q?(totalPipe/q):0;
+  const kpis=document.getElementById('pipe3xKpis');
+  kpis.innerHTML=`
+    <div class="card tile accent"><div class="lbl">${cov}× pipeline target</div><div class="val">${fmt(target)}</div><div class="sub">${cov} × ${fmt(q)} quota</div></div>
+    <div class="card tile"><div class="lbl">Identified pipeline</div><div class="val">${fmt(totalPipe)}</div><div class="sub">expansion + new logo</div></div>
+    <div class="card tile"><div class="lbl">Current coverage</div><div class="val" style="color:${ratio>=cov?'var(--green)':ratio>=2?'var(--orange)':'var(--red)'}">${ratio.toFixed(1)}×</div><div class="sub">${ratio>=cov?'at/above target':'below target'}</div></div>
+    <div class="card tile"><div class="lbl">${gap>0?'Pipeline to generate':'Surplus'}</div><div class="val" style="color:${gap>0?'var(--red)':'var(--green)'}">${fmt(Math.abs(gap))}</div><div class="sub">${gap>0?'gap to '+cov+'×':'above '+cov+'×'}</div></div>`;
+  const gapEl=document.getElementById('pipe3xGap');
+  if(gap>0){
+    const newLogosNeeded=Math.ceil(gap/35000);
+    gapEl.innerHTML=`<div class="callout warn"><b>Coverage gap: ${fmt(gap)}.</b> To reach ${cov}× you need roughly <b>${fmt(gap)}</b> of additional qualified pipeline. At ~$35k average new-logo land, that's about <b>${newLogosNeeded} more qualified opportunities</b> — or accelerating the in-base AI/expansion plays from the matrix. Lead with the trigger engine: every dated event is a qualified entry point.</div>`;
+  } else {
+    gapEl.innerHTML=`<div class="callout ok"><b>Coverage met.</b> Identified pipeline already covers ${cov}× this quota. Focus shifts from generation to <b>qualification and conversion</b> — protect win-rates and pull the highest-weighted plays forward.</div>`;
+  }
+}
+// ===================== CADENCE & MESSAGING =====================
+(function(){
+  const cadence=[
+    [1,'Email','Trigger-based opener — reference the specific account signal (AI overage / open seats / expired trial). No pitch.'],
+    [2,'LinkedIn','Connect + light comment on a company post (earnings, capex, new project).'],
+    [3,'Email','Industry insight: peer in their vertical solved the same coordination pain. Command-of-the-Message framing.'],
+    [4,'Phone','Brief call referencing the signal; aim to book 20 min.'],
+    [5,'LinkedIn','Share a relevant monday use case (PMO / campaign ops / capital projects).'],
+    [6,'WhatsApp','Permission-based, warm: "sent you a note on X — worth 15 min?" (BR-appropriate channel).'],
+    [7,'Email','Cost-of-inaction angle: quantify the idle capacity / instability they\'re paying for.'],
+    [8,'Phone','Second call, different time-of-day.'],
+    [9,'Email','New perspective: reframe from "another tool" to "system of work over your SAP/Jira".'],
+    [10,'LinkedIn','Engage with the target exec\'s content directly.'],
+    [11,'Email','Multi-thread: bring in the channel partner for a warm intro.'],
+    [12,'WhatsApp','Short value reminder + specific meeting slots.'],
+    [13,'Phone','Break-up-adjacent call — create urgency around a trigger event.'],
+    [14,'Email','Respectful close-loop: leave the door open, attach one high-value asset.']
+  ];
+  const rows=cadence.map(([n,ch,what])=>{
+    const col={'Email':'var(--purple)','LinkedIn':'var(--teal)','WhatsApp':'var(--green)','Phone':'var(--orange)'}[ch];
+    return `<tr><td class="mono">${String(n).padStart(2,'0')}</td><td><span class="pill" style="background:${col};color:#fff">${ch}</span></td><td>${what}</td></tr>`;
+  }).join('');
+  view('cadence',`
+    <div class="eyebrow">14-Touch Cadence + Command of the Message</div>
+    <h2>Executive-relevant, trigger-based, multi-channel — never generic</h2>
+    <p class="lede">Sequence spans Email · LinkedIn · WhatsApp · Phone over ~3 weeks. Every touch references a specific account trigger (an AI overage, open seats, an expired trial, a capex announcement). The messaging spine below is the Command-of-the-Message storyline applied to this territory.</p>
+    <div class="grid g2">
+      <div class="card" style="padding:18px 20px"><div class="section-h">14-touch sequence</div>
+        <table><thead><tr><th>#</th><th>Channel</th><th>Play</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="card" style="padding:18px 20px"><div class="section-h">Command of the Message — energy/infra spine</div>
+        <div class="plan-row"><div class="d">1 · Challenge</div><div>Capital-intensive operators run transformation, capex and operations across SAP, Jira, Power Automate and a thousand spreadsheets — with no single view of work.</div></div>
+        <div class="plan-row"><div class="d">2 · Problem</div><div>Cross-functional work lives in shadow IT; PMOs can't see status; AI pilots stall; paid capacity sits idle.</div></div>
+        <div class="plan-row"><div class="d">3 · Cost of inaction</div><div>Delayed projects, duplicated effort, instability (Power Automate), and ARR paid for unused seats/credits — value leaking every quarter.</div></div>
+        <div class="plan-row"><div class="d">4 · New perspective</div><div>You don't need to replace your systems of record. You need a system of work on top of them.</div></div>
+        <div class="plan-row"><div class="d">5 · Future state</div><div>One PMO operating model the center replicates to every region/site, with AI agents doing the busywork.</div></div>
+        <div class="plan-row"><div class="d">6 · monday value</div><div>Work Management + AI + native automations orchestrating across SAP/Jira/Microsoft — fast to land, governed at Enterprise scale.</div></div>
+        <div class="plan-row"><div class="d">7 · Quantified outcome</div><div>Activate paid capacity, cut coordination time, stabilize automation, monetize AI — measurable in-product within a quarter.</div></div>
+      </div>
+    </div>
+  `);
+})();
+
+// ===================== QUARTERLY PLAN =====================
+(function(){
+  const q=[
+    ['Q1 · Jan–Mar','var(--red)',[
+      '<b>Defend the wall.</b> Sabesp + Gonvarri save plans live; EBRs booked; partner re-activation running.',
+      'Secure imminent renewals: Gonvarri CO, then prep Auren/Equatorial/Sabesp (Feb–May window).',
+      'Open AI overage conversations where the data is self-evident: Combio (105%), Lundin (97%), Sada (92%).',
+      'Validate new-logo hypotheses; start Brava (post-merger) + MRV (Direcional reference) outreach.'
+    ]],
+    ['Q2 · Apr–Jun','var(--orange)',[
+      'Land the Feb–May renewals with bundled expansion (Auren seat+AI, Equatorial activation).',
+      'Equatorial: migrate Power Automate → native; begin regional cascade (the Strategic prize).',
+      'Seat true-ups on over-allocated accounts: Sada (-19), Vedacit (-5), Inpasa (+10).',
+      'New-logo: first beachhead meetings; aim 1–2 qualified opps.'
+    ]],
+    ['Q3 · Jul–Sep','var(--purple)',[
+      'PRIO renewal (Jul) → depth play (integrations/automation/AI).',
+      'Combio Go-Enterprise motion; Pacaembu Enterprise conversion case.',
+      'CRM re-lands from expired trials (Pacaembu, BBM, ArcelorMittal main).',
+      'New-logo: first land(s) closing; build the next quarter\'s expansion seed.'
+    ]],
+    ['Q4 · Oct–Dec','var(--green)',[
+      'Sada (Oct), Lundin + Vedacit (Dec) renewals with AI + seat bundles.',
+      'Inpasa: convert AI pilot → paid; set up bigger Jan-2027 renewal.',
+      'Equatorial: prove value in center, expand regionais into next-year platform deal.',
+      'Territory review: lock FY-exit ARR; refresh tiers + new-logo list for 2027.'
+    ]]
+  ];
+  const blocks=q.map(([t,c,items])=>`
+    <div class="card" style="padding:18px 20px;border-left:4px solid ${c}">
+      <h4 style="font-size:15px;margin-bottom:10px">${t}</h4>
+      ${items.map(i=>`<div class="lever"><span class="dot" style="background:${c}"></span><div>${i}</div></div>`).join('')}
+    </div>`).join('');
+  view('quarter',`
+    <div class="eyebrow">Quarterly Operating Plan + Weekly Rhythm</div>
+    <h2>Defend in Q1, expand through Q2–Q4</h2>
+    <p class="lede">The year has a clear shape: the Feb–May renewal cluster makes Q1–Q2 about protecting and re-activating, then Q3–Q4 turns to expansion and new-logo land. The weekly rhythm keeps it executable.</p>
+    <div class="grid g2">${blocks}</div>
+    <div class="card" style="padding:18px 20px;margin-top:16px">
+      <div class="section-h">Weekly execution rhythm</div>
+      <div class="grid g3">
+        <div><b>Mon</b><p class="note">Pipeline review: weighted plays, renewal countdown, at-risk movement.</p></div>
+        <div><b>Tue–Thu</b><p class="note">Execution: EBRs, discovery, partner co-sells, new-logo touches (cadence).</p></div>
+        <div><b>Fri</b><p class="note">BigBrain health pull: AI credits, seat util, automation usage — refresh signals.</p></div>
+      </div>
+    </div>
+    <div class="foot">
+      <b>Sources &amp; integrity:</b> Existing-account figures from monday BigBrain (Território 2026 doc) reconciled with the Brazil Tierization 2.0 sheet — base ARR ties to $1,014,846. <span class="verify-dot"></span> marks figures the AE flagged to re-verify in BigBrain (renewal dates / discounted ARR). New-logo profiles are public-knowledge hypotheses, <b>not</b> CRM facts — validate before outreach. Named executives are target roles, not confirmed contacts. Weighted forecast uses stated win-probabilities and assumes the two Defend accounts are saved at full value.
+    </div>
+  `);
+})();
+</script>
+</body>
+</html>
